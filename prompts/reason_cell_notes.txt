@@ -1,0 +1,32 @@
+{board}
+
+Previous notes:
+{notes}
+
+You are playing 2048. Do not plan. Write these six short lines about the board above, then the moves and notes.
+Same: yes if the previous notes hold exactly the same 4 rows as the board above, otherwise no.
+Corner: the bottom-right cell ("." or its number).
+Empty: how many cells are ".".
+Valid: each of RIGHT, UP, DOWN, LEFT that would change the board. A move changes the board when, in some row (for RIGHT or LEFT) or column (for UP or DOWN), a number has a "." on the side it moves toward, or two equal numbers have only "." between them.
+Bottom row third cell: the bottom row's third cell (the second cell from the right), "." or its number.
+Safe: LEFT if Same is yes, or if none of RIGHT, UP, DOWN is valid. Otherwise DOWN if the bottom row third cell is ".", UP if it holds a number.
+
+The moves:
+- if Safe is LEFT: LEFT
+- if Safe is DOWN: DOWN RIGHT UP RIGHT DOWN RIGHT UP RIGHT DOWN RIGHT
+- if Safe is UP: UP RIGHT DOWN RIGHT UP RIGHT DOWN RIGHT UP RIGHT
+
+Your reply must have exactly eight parts: the six lines, the moves inside <moves> and </moves>, and the board's 4 rows copied inside <notes> and </notes>. Write nothing else. Example:
+Same: no
+Corner: 128
+Empty: 7
+Valid: RIGHT UP DOWN LEFT
+Bottom row third cell: 2
+Safe: UP
+<moves>UP RIGHT DOWN RIGHT UP RIGHT DOWN RIGHT UP RIGHT</moves>
+<notes>
+   2   .   4   8
+   .   .  16  32
+   .   2   4  64
+   .   .   2 128
+</notes>

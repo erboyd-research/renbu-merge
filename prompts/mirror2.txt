@@ -1,0 +1,156 @@
+{board}
+
+Start your reply with this exact line (a safety net):
+<moves>RIGHT UP RIGHT</moves>
+
+Then compare two plans on the board above. Plan P: RIGHT UP RIGHT. Plan Q: DOWN RIGHT.
+You will only ever slide a line to the front: drop the dots, then going from the front, two equal neighbours merge into one tile of double value (a merged tile does not merge again), then add dots at the end to make 4 again. Mark the line "moved" if the result differs from the line, otherwise "same". A step changed the board if any of its lines moved.
+Follow the examples' format exactly. Write every line once. Do not re-check or explain.
+Choose P if P changed more steps than Q, otherwise Q. If P1, P2 and Q1 all changed nothing, the moves are LEFT.
+End with the chosen moves in <moves></moves>.
+
+Example 1. Board:
+r1: . 2 . 4
+r2: 2 . 4 8
+r3: . 4 8 16
+r4: 2 2 16 32
+
+<moves>RIGHT UP RIGHT</moves>
+Mirror (each row right to left):
+m1: 4 . 2 .
+m2: 8 4 . 2
+m3: 16 8 4 .
+m4: 32 16 2 2
+Plan P: RIGHT UP RIGHT
+P1 RIGHT, slide each m row:
+m1: 4 . 2 . -> 4 2 . . moved
+m2: 8 4 . 2 -> 8 4 2 . moved
+m3: 16 8 4 . -> 16 8 4 . same
+m4: 32 16 2 2 -> 32 16 4 . moved
+P1 changed: yes
+Board A:
+a1: 4 2 . .
+a2: 8 4 2 .
+a3: 16 8 4 .
+a4: 32 16 4 .
+P2 UP, columns of A top to bottom, slide:
+c1: 4 8 16 32 -> 4 8 16 32 same
+c2: 2 4 8 16 -> 2 4 8 16 same
+c3: . 2 4 4 -> 2 8 . . moved
+c4: . . . . -> . . . . same
+P2 changed: yes
+Columns after UP:
+c1: 4 8 16 32
+c2: 2 4 8 16
+c3: 2 8 . .
+c4: . . . .
+Board B (row k = item k of c1, c2, c3, c4):
+b1: 4 2 2 .
+b2: 8 4 8 .
+b3: 16 8 . .
+b4: 32 16 . .
+P3 RIGHT, slide each b row:
+b1: 4 2 2 . -> 4 4 . . moved
+b2: 8 4 8 . -> 8 4 8 . same
+b3: 16 8 . . -> 16 8 . . same
+b4: 32 16 . . -> 32 16 . . same
+P3 changed: yes
+Plan Q: DOWN RIGHT
+Q1 DOWN, columns of m bottom to top, slide:
+c1: 32 16 8 4 -> 32 16 8 4 same
+c2: 16 8 4 . -> 16 8 4 . same
+c3: 2 4 . 2 -> 2 4 2 . moved
+c4: 2 . 2 . -> 4 . . . moved
+Q1 changed: yes
+Columns after DOWN:
+c1: 32 16 8 4
+c2: 16 8 4 .
+c3: 2 4 2 .
+c4: 4 . . .
+Board C (row k = item k of c1, c2, c3, c4):
+d1: 32 16 2 4
+d2: 16 8 4 .
+d3: 8 4 2 .
+d4: 4 . . .
+Q2 RIGHT, slide each d row:
+d1: 32 16 2 4 -> 32 16 2 4 same
+d2: 16 8 4 . -> 16 8 4 . same
+d3: 8 4 2 . -> 8 4 2 . same
+d4: 4 . . . -> 4 . . . same
+Q2 changed: no
+P changed 3, Q changed 1. Choose P.
+<moves>RIGHT UP RIGHT</moves>
+
+Example 2. Board:
+r1: 2 32 4 .
+r2: 4 . 4 4
+r3: 2 16 16 4
+r4: 16 32 . 2
+
+<moves>RIGHT UP RIGHT</moves>
+Mirror (each row right to left):
+m1: . 4 32 2
+m2: 4 4 . 4
+m3: 4 16 16 2
+m4: 2 . 32 16
+Plan P: RIGHT UP RIGHT
+P1 RIGHT, slide each m row:
+m1: . 4 32 2 -> 4 32 2 . moved
+m2: 4 4 . 4 -> 8 4 . . moved
+m3: 4 16 16 2 -> 4 32 2 . moved
+m4: 2 . 32 16 -> 2 32 16 . moved
+P1 changed: yes
+Board A:
+a1: 4 32 2 .
+a2: 8 4 . .
+a3: 4 32 2 .
+a4: 2 32 16 .
+P2 UP, columns of A top to bottom, slide:
+c1: 4 8 4 2 -> 4 8 4 2 same
+c2: 32 4 32 32 -> 32 4 64 . moved
+c3: 2 . 2 16 -> 4 16 . . moved
+c4: . . . . -> . . . . same
+P2 changed: yes
+Columns after UP:
+c1: 4 8 4 2
+c2: 32 4 64 .
+c3: 4 16 . .
+c4: . . . .
+Board B (row k = item k of c1, c2, c3, c4):
+b1: 4 32 4 .
+b2: 8 4 16 .
+b3: 4 64 . .
+b4: 2 . . .
+P3 RIGHT, slide each b row:
+b1: 4 32 4 . -> 4 32 4 . same
+b2: 8 4 16 . -> 8 4 16 . same
+b3: 4 64 . . -> 4 64 . . same
+b4: 2 . . . -> 2 . . . same
+P3 changed: no
+Plan Q: DOWN RIGHT
+Q1 DOWN, columns of m bottom to top, slide:
+c1: 2 4 4 . -> 2 8 . . moved
+c2: . 16 4 4 -> 16 8 . . moved
+c3: 32 16 . 32 -> 32 16 32 . moved
+c4: 16 2 4 2 -> 16 2 4 2 same
+Q1 changed: yes
+Columns after DOWN:
+c1: 2 8 . .
+c2: 16 8 . .
+c3: 32 16 32 .
+c4: 16 2 4 2
+Board C (row k = item k of c1, c2, c3, c4):
+d1: 2 16 32 16
+d2: 8 8 16 2
+d3: . . 32 4
+d4: . . . 2
+Q2 RIGHT, slide each d row:
+d1: 2 16 32 16 -> 2 16 32 16 same
+d2: 8 8 16 2 -> 16 16 2 . moved
+d3: . . 32 4 -> 32 4 . . moved
+d4: . . . 2 -> 2 . . . moved
+Q2 changed: yes
+P changed 2, Q changed 2. Choose Q.
+<moves>DOWN RIGHT</moves>
+
+Now the board at the top.

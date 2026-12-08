@@ -1,0 +1,117 @@
+game 3: 3464 points, best tile 256, 286 moves, 32 calls, ended: no move can change the board
+game 12: 4648 points, best tile 512, 316 moves, 34 calls, ended: no move can change the board
+game 4: 3240 points, best tile 256, 263 moves, 30 calls, ended: no move can change the board
+game 2: 4028 points, best tile 256, 329 moves, 36 calls, ended: no move can change the board
+game 9: 4356 points, best tile 256, 363 moves, 40 calls, ended: no move can change the board
+game 10: 4260 points, best tile 256, 350 moves, 39 calls, ended: no move can change the board
+game 14: 7304 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 13: 7088 points, best tile 512, 500 moves, 56 calls, ended: limit reached (500 moves, 56 calls)
+  [no response (<urlopen error [SSL: TLSV1_ALERT_DECODE_ERROR] tlsv1 alert decode error (_ssl.c:1081)>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response ([WinError 10054] An existing connection was forcibly closed by the remote host); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response ([WinError 10054] An existing connection was forcibly closed by the remote host); retrying in 10s]
+  [no response ([WinError 10054] An existing connection was forcibly closed by the remote host); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response ([WinError 10054] An existing connection was forcibly closed by the remote host); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response (<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>); retrying in 10s]
+  [no response ([WinError 10054] An existing connection was forcibly closed by the remote host); retrying in 10s]
+  [no response (<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response ([WinError 10054] An existing connection was forcibly closed by the remote host); retrying in 10s]
+  [no response ([WinError 10054] An existing connection was forcibly closed by the remote host); retrying in 10s]
+  [no response ([WinError 10054] An existing connection was forcibly closed by the remote host); retrying in 10s]
+  [no response (The read operation timed out); retrying in 10s]
+Traceback (most recent call last):
+  File "C:\Users\tredc\renbu-merge\harness.py", line 304, in <module>
+    if __name__ == "__main__":
+        ^^^^^^
+  File "C:\Users\tredc\renbu-merge\harness.py", line 271, in main
+    for future in as_completed(futures):
+                       ^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 395, in __get_result
+    raise self._exception
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "C:\Users\tredc\renbu-merge\harness.py", line 168, in play
+    started = time.monotonic()
+    
+  File "C:\Users\tredc\renbu-merge\harness.py", line 130, in call_model
+    try:
+    
+  File "C:\Python314\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\urllib\request.py", line 487, in open
+    response = self._open(req, data)
+  File "C:\Python314\Lib\urllib\request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "C:\Python314\Lib\urllib\request.py", line 464, in _call_chain
+    result = func(*args)
+  File "C:\Python314\Lib\urllib\request.py", line 1369, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\urllib\request.py", line 1325, in do_open
+    r = h.getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Python314\Lib\ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ssl.SSLError: [SSL: SSLV3_ALERT_BAD_RECORD_MAC] sslv3 alert bad record mac (_ssl.c:2710)

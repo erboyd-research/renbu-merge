@@ -1,0 +1,4 @@
+game 1: 188 points, best tile 32, 28 moves, 14 calls, ended: 3 replies in a row moved nothing
+game 2: 12 points, best tile 4, 6 moves, 5 calls, ended: 3 replies in a row moved nothing
+
+average 100.0 points over 2 games (Renbu ranks by this average); replies logged to natural_calls.jsonl

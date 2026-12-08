@@ -1,0 +1,62 @@
+{board}
+
+You are playing 2048. Compare two short plans by working them out on the board above.
+Plan A: RIGHT UP RIGHT DOWN
+Plan B: RIGHT DOWN RIGHT UP
+
+How a move works:
+- RIGHT: in each row, tiles slide to the right end. Going from the right end, two equal tiles that meet (dots between them do not count) merge into one tile of double value.
+- UP: in each column, tiles slide to the top. Going from the top, two equal tiles that meet merge.
+- DOWN: in each column, tiles slide to the bottom. Going from the bottom, two equal tiles that meet merge.
+- A tile made by a merge does not merge again in the same move. No new tiles appear while you work out a plan.
+
+Write the board after every move, 4 rows, top row first, "." for empty. Mark a move "same" if the board did not change, and write the value of every tile made by a merge.
+Then for each plan write: changed = how many of its 4 moves changed the board, points = sum of all merged tile values.
+Choose the plan with more changed moves. If equal, choose more points. If still equal, choose A.
+If neither plan changes the board at all, the moves are LEFT.
+
+Example. Board:
+. 2 . 4
+2 . 4 8
+. 4 8 16
+2 2 16 32
+
+RIGHT (merged 4):
+. . 2 4
+. 2 4 8
+. 4 8 16
+. 4 16 32
+A UP (merged 8):
+. 2 2 4
+. 8 4 8
+. . 8 16
+. . 16 32
+A RIGHT (merged 4):
+. . 4 4
+. 8 4 8
+. . 8 16
+. . 16 32
+A DOWN (merged 8):
+. . . 4
+. . 8 8
+. . 8 16
+. 8 16 32
+B DOWN (merged 8):
+. . 2 4
+. . 4 8
+. 2 8 16
+. 8 16 32
+B RIGHT (same):
+. . 2 4
+. . 4 8
+. 2 8 16
+. 8 16 32
+B UP (no merge):
+. 2 2 4
+. 8 4 8
+. . 8 16
+. . 16 32
+A: changed 4, points 24. B: changed 3, points 12. Choose A.
+<moves>RIGHT UP RIGHT DOWN</moves>
+
+Now do the same for the board at the top. Write the moves of the chosen plan in <moves></moves> at the end.

@@ -1,0 +1,527 @@
+game 2: 1668 points, best tile 128, 173 moves, 19 calls, ended: no move can change the board
+game 12: 2296 points, best tile 256, 189 moves, 23 calls, ended: 3 replies in a row moved nothing
+game 11: 2460 points, best tile 256, 209 moves, 23 calls, ended: no move can change the board
+game 14: 3128 points, best tile 256, 262 moves, 28 calls, ended: no move can change the board
+game 1: 3276 points, best tile 256, 278 moves, 31 calls, ended: no move can change the board
+game 8: 3448 points, best tile 256, 293 moves, 33 calls, ended: no move can change the board
+game 4: 4144 points, best tile 256, 339 moves, 38 calls, ended: no move can change the board
+game 7: 3940 points, best tile 256, 326 moves, 35 calls, ended: no move can change the board
+game 15: 4140 points, best tile 256, 345 moves, 38 calls, ended: no move can change the board
+game 5: 5592 points, best tile 512, 396 moves, 42 calls, ended: no move can change the board
+game 17: 2584 points, best tile 256, 222 moves, 24 calls, ended: no move can change the board
+game 10: 6104 points, best tile 512, 443 moves, 48 calls, ended: no move can change the board
+game 13: 5528 points, best tile 512, 385 moves, 42 calls, ended: no move can change the board
+game 20: 2940 points, best tile 256, 246 moves, 26 calls, ended: no move can change the board
+game 6: 6872 points, best tile 512, 481 moves, 51 calls, ended: no move can change the board
+game 9: 7276 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 3: 7336 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 16: 5300 points, best tile 512, 368 moves, 41 calls, ended: no move can change the board
+game 21: 2864 points, best tile 256, 247 moves, 28 calls, ended: no move can change the board
+game 18: 5984 points, best tile 512, 430 moves, 47 calls, ended: no move can change the board
+game 26: 3300 points, best tile 256, 266 moves, 28 calls, ended: no move can change the board
+game 24: 3672 points, best tile 256, 315 moves, 34 calls, ended: no move can change the board
+game 19: 7204 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 27: 2456 points, best tile 128, 233 moves, 26 calls, ended: no move can change the board
+game 30: 2780 points, best tile 256, 238 moves, 25 calls, ended: no move can change the board
+game 35: 1600 points, best tile 128, 167 moves, 18 calls, ended: no move can change the board
+game 28: 3600 points, best tile 256, 302 moves, 34 calls, ended: no move can change the board
+game 31: 4420 points, best tile 512, 302 moves, 33 calls, ended: no move can change the board
+game 22: 7364 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 23: 6732 points, best tile 512, 481 moves, 51 calls, ended: no move can change the board
+game 29: 3692 points, best tile 256, 309 moves, 33 calls, ended: no move can change the board
+game 32: 5292 points, best tile 512, 378 moves, 41 calls, ended: no move can change the board
+game 25: 7296 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 39: 2344 points, best tile 256, 199 moves, 21 calls, ended: no move can change the board
+game 33: 4400 points, best tile 256, 369 moves, 41 calls, ended: no move can change the board
+game 40: 2548 points, best tile 256, 221 moves, 25 calls, ended: no move can change the board
+game 50: 308 points, best tile 32, 52 moves, 9 calls, ended: 3 replies in a row moved nothing
+game 34: 6368 points, best tile 512, 461 moves, 49 calls, ended: no move can change the board
+game 37: 4876 points, best tile 256, 392 moves, 44 calls, ended: no move can change the board
+game 38: 5968 points, best tile 512, 430 moves, 46 calls, ended: no move can change the board
+game 46: 4092 points, best tile 256, 341 moves, 37 calls, ended: no move can change the board
+game 43: 3384 points, best tile 256, 293 moves, 32 calls, ended: no move can change the board
+game 49: 3384 points, best tile 256, 282 moves, 30 calls, ended: no move can change the board
+game 42: 6964 points, best tile 512, 498 moves, 55 calls, ended: no move can change the board
+game 44: 5900 points, best tile 512, 405 moves, 45 calls, ended: no move can change the board
+game 41: 7192 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 36: 4100 points, best tile 256, 347 moves, 39 calls, ended: no move can change the board
+game 47: 5568 points, best tile 512, 396 moves, 43 calls, ended: no move can change the board
+game 57: 1368 points, best tile 128, 133 moves, 17 calls, ended: 3 replies in a row moved nothing
+game 48: 5688 points, best tile 512, 408 moves, 45 calls, ended: no move can change the board
+game 45: 7548 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 60: 2268 points, best tile 128, 215 moves, 24 calls, ended: no move can change the board
+game 58: 4852 points, best tile 512, 331 moves, 35 calls, ended: no move can change the board
+game 53: 7272 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 52: 7752 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 55: 3456 points, best tile 256, 274 moves, 32 calls, ended: no move can change the board
+game 56: 6124 points, best tile 512, 449 moves, 49 calls, ended: no move can change the board
+game 64: 3520 points, best tile 256, 281 moves, 31 calls, ended: no move can change the board
+game 69: 1464 points, best tile 128, 154 moves, 16 calls, ended: no move can change the board
+game 70: 1036 points, best tile 128, 110 moves, 12 calls, ended: no move can change the board
+game 61: 5256 points, best tile 512, 371 moves, 40 calls, ended: no move can change the board
+game 71: 3084 points, best tile 256, 266 moves, 30 calls, ended: no move can change the board
+game 51: 5740 points, best tile 512, 407 moves, 45 calls, ended: no move can change the board
+game 54: 7212 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 73: 1368 points, best tile 128, 143 moves, 15 calls, ended: no move can change the board
+game 62: 6708 points, best tile 512, 461 moves, 51 calls, ended: no move can change the board
+game 59: 5528 points, best tile 512, 377 moves, 39 calls, ended: no move can change the board
+game 66: 5480 points, best tile 512, 389 moves, 42 calls, ended: no move can change the board
+game 65: 3580 points, best tile 256, 299 moves, 33 calls, ended: no move can change the board
+game 72: 6964 points, best tile 512, 474 moves, 52 calls, ended: no move can change the board
+game 75: 3120 points, best tile 256, 253 moves, 28 calls, ended: no move can change the board
+game 67: 6192 points, best tile 512, 439 moves, 48 calls, ended: no move can change the board
+game 80: 3292 points, best tile 256, 276 moves, 30 calls, ended: no move can change the board
+game 76: 3464 points, best tile 256, 290 moves, 31 calls, ended: no move can change the board
+game 82: 3684 points, best tile 256, 304 moves, 33 calls, ended: no move can change the board
+game 68: 7216 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 78: 5700 points, best tile 512, 411 moves, 44 calls, ended: no move can change the board
+game 74: 3740 points, best tile 256, 306 moves, 34 calls, ended: no move can change the board
+game 84: 2912 points, best tile 256, 237 moves, 26 calls, ended: no move can change the board
+game 77: 4284 points, best tile 256, 361 moves, 41 calls, ended: no move can change the board
+game 79: 6512 points, best tile 512, 430 moves, 49 calls, ended: 3 replies in a row moved nothing
+game 83: 3568 points, best tile 256, 285 moves, 32 calls, ended: no move can change the board
+game 89: 1916 points, best tile 128, 197 moves, 21 calls, ended: no move can change the board
+game 91: 2184 points, best tile 128, 216 moves, 23 calls, ended: no move can change the board
+game 90: 3656 points, best tile 256, 303 moves, 33 calls, ended: no move can change the board
+game 92: 3424 points, best tile 256, 280 moves, 31 calls, ended: no move can change the board
+  [no response (<urlopen error _ssl.c:1063: The handshake operation timed out>); retrying in 10s]
+game 81: 7340 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 86: 4312 points, best tile 256, 363 moves, 41 calls, ended: no move can change the board
+game 88: 4916 points, best tile 512, 346 moves, 37 calls, ended: no move can change the board
+game 99: 1972 points, best tile 128, 204 moves, 22 calls, ended: no move can change the board
+game 93: 4544 points, best tile 256, 378 moves, 41 calls, ended: no move can change the board
+game 97: 3784 points, best tile 256, 316 moves, 35 calls, ended: no move can change the board
+game 85: 7292 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 95: 4264 points, best tile 256, 345 moves, 37 calls, ended: no move can change the board
+game 87: 5552 points, best tile 512, 392 moves, 43 calls, ended: no move can change the board
+game 96: 5900 points, best tile 512, 424 moves, 46 calls, ended: no move can change the board
+game 94: 6648 points, best tile 512, 489 moves, 54 calls, ended: no move can change the board
+game 110: 3980 points, best tile 256, 330 moves, 35 calls, ended: no move can change the board
+game 63: 4584 points, best tile 256, 383 moves, 42 calls, ended: no move can change the board
+game 98: 7336 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 101: 7180 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 107: 2596 points, best tile 256, 225 moves, 24 calls, ended: no move can change the board
+game 105: 3296 points, best tile 256, 286 moves, 31 calls, ended: no move can change the board
+game 103: 7120 points, best tile 512, 495 moves, 55 calls, ended: no move can change the board
+game 104: 7336 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 109: 5548 points, best tile 512, 394 moves, 44 calls, ended: no move can change the board
+game 113: 1996 points, best tile 128, 206 moves, 22 calls, ended: no move can change the board
+game 106: 2608 points, best tile 256, 218 moves, 22 calls, ended: no move can change the board
+game 116: 2844 points, best tile 256, 225 moves, 27 calls, ended: 3 replies in a row moved nothing
+game 111: 7312 points, best tile 512, 500 moves, 56 calls, ended: limit reached (500 moves, 56 calls)
+game 112: 6096 points, best tile 512, 442 moves, 50 calls, ended: no move can change the board
+game 114: 1544 points, best tile 128, 155 moves, 20 calls, ended: 3 replies in a row moved nothing
+game 100: 6968 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 118: 3444 points, best tile 256, 291 moves, 32 calls, ended: no move can change the board
+game 115: 7256 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 119: 3572 points, best tile 256, 296 moves, 32 calls, ended: no move can change the board
+game 124: 2900 points, best tile 256, 243 moves, 27 calls, ended: no move can change the board
+game 126: 4692 points, best tile 512, 318 moves, 34 calls, ended: no move can change the board
+game 108: 6084 points, best tile 512, 439 moves, 49 calls, ended: no move can change the board
+game 102: 6508 points, best tile 512, 464 moves, 51 calls, ended: no move can change the board
+game 117: 7340 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 120: 5880 points, best tile 512, 420 moves, 45 calls, ended: no move can change the board
+game 132: 2856 points, best tile 256, 231 moves, 24 calls, ended: no move can change the board
+game 121: 7460 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 123: 7328 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 122: 7352 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 127: 7320 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 125: 3348 points, best tile 256, 283 moves, 32 calls, ended: no move can change the board
+game 135: 1636 points, best tile 128, 166 moves, 18 calls, ended: no move can change the board
+game 128: 2392 points, best tile 256, 196 moves, 24 calls, ended: 3 replies in a row moved nothing
+game 138: 1396 points, best tile 128, 149 moves, 16 calls, ended: no move can change the board
+game 133: 2364 points, best tile 256, 205 moves, 22 calls, ended: no move can change the board
+game 134: 3184 points, best tile 256, 265 moves, 29 calls, ended: no move can change the board
+game 129: 3420 points, best tile 256, 286 moves, 32 calls, ended: no move can change the board
+game 137: 3260 points, best tile 256, 269 moves, 29 calls, ended: no move can change the board
+game 136: 2212 points, best tile 128, 210 moves, 23 calls, ended: no move can change the board
+game 143: 3588 points, best tile 256, 299 moves, 33 calls, ended: no move can change the board
+game 139: 2956 points, best tile 256, 254 moves, 28 calls, ended: no move can change the board
+game 131: 6612 points, best tile 512, 461 moves, 50 calls, ended: no move can change the board
+game 142: 3192 points, best tile 256, 265 moves, 29 calls, ended: no move can change the board
+game 141: 2540 points, best tile 256, 215 moves, 23 calls, ended: no move can change the board
+game 147: 5840 points, best tile 512, 414 moves, 45 calls, ended: no move can change the board
+game 156: 2912 points, best tile 256, 241 moves, 25 calls, ended: no move can change the board
+game 145: 1848 points, best tile 128, 193 moves, 22 calls, ended: no move can change the board
+game 150: 5348 points, best tile 512, 363 moves, 39 calls, ended: no move can change the board
+game 154: 4080 points, best tile 256, 338 moves, 37 calls, ended: no move can change the board
+game 140: 7108 points, best tile 512, 492 moves, 53 calls, ended: no move can change the board
+game 130: 7332 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 155: 1764 points, best tile 128, 180 moves, 20 calls, ended: no move can change the board
+game 152: 2536 points, best tile 256, 218 moves, 24 calls, ended: no move can change the board
+game 148: 7248 points, best tile 512, 500 moves, 55 calls, ended: no move can change the board
+game 159: 1164 points, best tile 64, 139 moves, 16 calls, ended: no move can change the board
+game 160: 2192 points, best tile 128, 203 moves, 23 calls, ended: no move can change the board
+game 144: 7256 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 158: 1756 points, best tile 128, 178 moves, 20 calls, ended: no move can change the board
+game 153: 5980 points, best tile 512, 409 moves, 44 calls, ended: no move can change the board
+game 149: 6864 points, best tile 512, 491 moves, 52 calls, ended: no move can change the board
+game 164: 4052 points, best tile 256, 335 moves, 37 calls, ended: no move can change the board
+game 167: 2320 points, best tile 256, 194 moves, 21 calls, ended: no move can change the board
+game 151: 6172 points, best tile 512, 435 moves, 47 calls, ended: no move can change the board
+game 146: 6724 points, best tile 512, 484 moves, 53 calls, ended: no move can change the board
+game 157: 2688 points, best tile 256, 236 moves, 26 calls, ended: no move can change the board
+game 161: 6784 points, best tile 512, 471 moves, 52 calls, ended: no move can change the board
+game 166: 2764 points, best tile 256, 212 moves, 25 calls, ended: 3 replies in a row moved nothing
+game 165: 5528 points, best tile 512, 386 moves, 41 calls, ended: no move can change the board
+game 168: 1716 points, best tile 128, 174 moves, 19 calls, ended: no move can change the board
+game 176: 1916 points, best tile 128, 197 moves, 22 calls, ended: no move can change the board
+game 175: 1532 points, best tile 128, 153 moves, 19 calls, ended: 3 replies in a row moved nothing
+game 177: 348 points, best tile 64, 41 moves, 8 calls, ended: 3 replies in a row moved nothing
+game 162: 3804 points, best tile 256, 313 moves, 36 calls, ended: no move can change the board
+game 173: 3136 points, best tile 256, 258 moves, 28 calls, ended: no move can change the board
+game 170: 5800 points, best tile 512, 410 moves, 44 calls, ended: no move can change the board
+game 169: 7248 points, best tile 512, 500 moves, 56 calls, ended: limit reached (500 moves, 56 calls)
+game 163: 3648 points, best tile 256, 311 moves, 34 calls, ended: no move can change the board
+game 171: 7316 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 178: 2888 points, best tile 256, 253 moves, 27 calls, ended: no move can change the board
+game 174: 5628 points, best tile 512, 396 moves, 43 calls, ended: no move can change the board
+game 180: 6532 points, best tile 512, 449 moves, 47 calls, ended: no move can change the board
+game 172: 6232 points, best tile 512, 459 moves, 52 calls, ended: no move can change the board
+game 186: 1428 points, best tile 128, 145 moves, 16 calls, ended: no move can change the board
+game 179: 7268 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 185: 5812 points, best tile 512, 418 moves, 44 calls, ended: no move can change the board
+game 182: 3288 points, best tile 256, 275 moves, 29 calls, ended: no move can change the board
+  [no response (The read operation timed out); retrying in 10s]
+game 187: 3232 points, best tile 256, 262 moves, 31 calls, ended: 3 replies in a row moved nothing
+game 181: 6608 points, best tile 512, 463 moves, 50 calls, ended: no move can change the board
+game 184: 3100 points, best tile 256, 258 moves, 28 calls, ended: no move can change the board
+game 183: 7212 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 196: 1852 points, best tile 128, 186 moves, 20 calls, ended: no move can change the board
+game 188: 5560 points, best tile 512, 397 moves, 42 calls, ended: no move can change the board
+game 189: 7000 points, best tile 512, 489 moves, 54 calls, ended: no move can change the board
+game 195: 3568 points, best tile 256, 300 moves, 33 calls, ended: no move can change the board
+game 197: 3712 points, best tile 256, 304 moves, 33 calls, ended: no move can change the board
+game 190: 7452 points, best tile 512, 500 moves, 57 calls, ended: limit reached (500 moves, 57 calls)
+game 199: 1360 points, best tile 128, 131 moves, 18 calls, ended: 3 replies in a row moved nothing
+game 193: 3772 points, best tile 256, 300 moves, 36 calls, ended: 3 replies in a row moved nothing
+game 191: 7312 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 192: 6772 points, best tile 512, 472 moves, 51 calls, ended: no move can change the board
+game 200: 3140 points, best tile 256, 264 moves, 28 calls, ended: no move can change the board
+game 194: 5348 points, best tile 512, 370 moves, 40 calls, ended: no move can change the board
+game 202: 3052 points, best tile 256, 258 moves, 29 calls, ended: no move can change the board
+game 213: 1204 points, best tile 128, 124 moves, 13 calls, ended: no move can change the board
+game 198: 7216 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 205: 5868 points, best tile 512, 422 moves, 46 calls, ended: no move can change the board
+game 201: 7236 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 209: 3476 points, best tile 256, 299 moves, 33 calls, ended: no move can change the board
+game 219: 3924 points, best tile 256, 320 moves, 36 calls, ended: no move can change the board
+game 217: 7328 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 215: 7252 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 210: 2676 points, best tile 256, 233 moves, 26 calls, ended: no move can change the board
+game 207: 5616 points, best tile 512, 381 moves, 44 calls, ended: 3 replies in a row moved nothing
+game 221: 424 points, best tile 64, 52 moves, 9 calls, ended: 3 replies in a row moved nothing
+game 204: 5744 points, best tile 512, 407 moves, 45 calls, ended: no move can change the board
+game 206: 7304 points, best tile 512, 500 moves, 53 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 203: 6592 points, best tile 512, 471 moves, 51 calls, ended: no move can change the board
+game 211: 7320 points, best tile 512, 499 moves, 57 calls, ended: 3 replies in a row moved nothing
+game 214: 6728 points, best tile 512, 463 moves, 50 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 223: 604 points, best tile 64, 78 moves, 12 calls, ended: 3 replies in a row moved nothing
+game 208: 6820 points, best tile 512, 469 moves, 52 calls, ended: no move can change the board
+game 229: 1152 points, best tile 128, 122 moves, 14 calls, ended: no move can change the board
+game 216: 4104 points, best tile 256, 334 moves, 37 calls, ended: no move can change the board
+game 231: 1348 points, best tile 128, 136 moves, 14 calls, ended: no move can change the board
+game 224: 3832 points, best tile 256, 332 moves, 36 calls, ended: no move can change the board
+game 234: 1496 points, best tile 128, 145 moves, 18 calls, ended: 3 replies in a row moved nothing
+game 212: 4548 points, best tile 256, 378 moves, 41 calls, ended: no move can change the board
+game 227: 3564 points, best tile 256, 298 moves, 33 calls, ended: no move can change the board
+game 225: 3224 points, best tile 256, 263 moves, 28 calls, ended: no move can change the board
+game 228: 3484 points, best tile 256, 301 moves, 32 calls, ended: no move can change the board
+game 232: 4016 points, best tile 256, 327 moves, 35 calls, ended: no move can change the board
+game 226: 5824 points, best tile 512, 422 moves, 47 calls, ended: no move can change the board
+game 220: 7380 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 233: 3540 points, best tile 256, 284 moves, 31 calls, ended: no move can change the board
+game 243: 3380 points, best tile 256, 277 moves, 30 calls, ended: no move can change the board
+game 230: 4632 points, best tile 512, 308 moves, 36 calls, ended: 3 replies in a row moved nothing
+game 235: 4100 points, best tile 256, 333 moves, 36 calls, ended: no move can change the board
+game 236: 4300 points, best tile 256, 349 moves, 39 calls, ended: no move can change the board
+game 218: 7224 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 242: 4248 points, best tile 256, 352 moves, 38 calls, ended: no move can change the board
+game 222: 7328 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 241: 4112 points, best tile 256, 345 moves, 39 calls, ended: no move can change the board
+game 246: 2716 points, best tile 256, 230 moves, 24 calls, ended: no move can change the board
+game 240: 4104 points, best tile 256, 344 moves, 38 calls, ended: no move can change the board
+game 239: 7444 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 255: 660 points, best tile 64, 83 moves, 12 calls, ended: 3 replies in a row moved nothing
+game 237: 6744 points, best tile 512, 491 moves, 54 calls, ended: no move can change the board
+game 245: 5068 points, best tile 512, 361 moves, 40 calls, ended: no move can change the board
+game 247: 4044 points, best tile 256, 337 moves, 36 calls, ended: no move can change the board
+game 238: 6412 points, best tile 512, 466 moves, 51 calls, ended: no move can change the board
+game 253: 4216 points, best tile 256, 349 moves, 38 calls, ended: no move can change the board
+game 252: 3196 points, best tile 256, 263 moves, 28 calls, ended: no move can change the board
+game 244: 7280 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 265: 4 points, best tile 4, 3 moves, 4 calls, ended: 3 replies in a row moved nothing
+game 254: 2016 points, best tile 128, 192 moves, 21 calls, ended: no move can change the board
+game 258: 1968 points, best tile 128, 185 moves, 20 calls, ended: no move can change the board
+game 264: 2920 points, best tile 256, 243 moves, 26 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 250: 3420 points, best tile 256, 280 moves, 30 calls, ended: no move can change the board
+game 262: 3888 points, best tile 256, 330 moves, 35 calls, ended: no move can change the board
+game 263: 3092 points, best tile 256, 247 moves, 27 calls, ended: no move can change the board
+game 257: 6104 points, best tile 512, 444 moves, 47 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+game 251: 7276 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 256: 3416 points, best tile 256, 275 moves, 32 calls, ended: 3 replies in a row moved nothing
+game 261: 4984 points, best tile 512, 347 moves, 38 calls, ended: no move can change the board
+game 249: 4244 points, best tile 256, 351 moves, 39 calls, ended: no move can change the board
+game 248: 7108 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 266: 4280 points, best tile 256, 355 moves, 39 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 274: 2980 points, best tile 128, 276 moves, 31 calls, ended: no move can change the board
+game 271: 4132 points, best tile 256, 340 moves, 37 calls, ended: no move can change the board
+game 276: 3100 points, best tile 256, 255 moves, 28 calls, ended: no move can change the board
+game 275: 3548 points, best tile 256, 302 moves, 33 calls, ended: no move can change the board
+game 272: 3876 points, best tile 256, 310 moves, 37 calls, ended: 3 replies in a row moved nothing
+game 259: 7340 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 260: 4008 points, best tile 256, 322 moves, 35 calls, ended: no move can change the board
+game 278: 3264 points, best tile 256, 267 moves, 28 calls, ended: no move can change the board
+game 281: 2780 points, best tile 256, 242 moves, 26 calls, ended: no move can change the board
+game 269: 5520 points, best tile 512, 386 moves, 41 calls, ended: no move can change the board
+game 267: 7168 points, best tile 512, 492 moves, 52 calls, ended: no move can change the board
+game 286: 1844 points, best tile 128, 185 moves, 20 calls, ended: no move can change the board
+game 273: 7316 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 277: 6828 points, best tile 512, 500 moves, 54 calls, ended: no move can change the board
+game 285: 2544 points, best tile 256, 217 moves, 24 calls, ended: no move can change the board
+game 268: 6076 points, best tile 512, 397 moves, 47 calls, ended: 3 replies in a row moved nothing
+game 295: 816 points, best tile 64, 101 moves, 14 calls, ended: 3 replies in a row moved nothing
+game 270: 6636 points, best tile 512, 485 moves, 52 calls, ended: no move can change the board
+game 279: 4104 points, best tile 256, 344 moves, 39 calls, ended: no move can change the board
+game 287: 1628 points, best tile 128, 167 moves, 18 calls, ended: no move can change the board
+game 290: 3124 points, best tile 256, 265 moves, 29 calls, ended: no move can change the board
+game 289: 4212 points, best tile 256, 341 moves, 36 calls, ended: no move can change the board
+game 280: 6352 points, best tile 512, 459 moves, 51 calls, ended: no move can change the board
+game 283: 7228 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 288: 2012 points, best tile 128, 191 moves, 21 calls, ended: no move can change the board
+game 296: 3380 points, best tile 256, 283 moves, 30 calls, ended: no move can change the board
+game 292: 2616 points, best tile 256, 229 moves, 26 calls, ended: no move can change the board
+game 299: 4516 points, best tile 512, 310 moves, 34 calls, ended: no move can change the board
+game 291: 6084 points, best tile 512, 443 moves, 50 calls, ended: no move can change the board
+game 297: 2304 points, best tile 128, 216 moves, 24 calls, ended: no move can change the board
+game 293: 3376 points, best tile 256, 284 moves, 32 calls, ended: no move can change the board
+game 284: 4088 points, best tile 256, 339 moves, 38 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 306: 5348 points, best tile 512, 369 moves, 39 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 303: 4040 points, best tile 256, 332 moves, 37 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 298: 3380 points, best tile 256, 279 moves, 33 calls, ended: 3 replies in a row moved nothing
+game 304: 3436 points, best tile 256, 293 moves, 32 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 300: 5588 points, best tile 512, 400 moves, 43 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 302: 5112 points, best tile 512, 366 moves, 40 calls, ended: no move can change the board
+game 312: 2452 points, best tile 256, 205 moves, 22 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 294: 6032 points, best tile 512, 431 moves, 46 calls, ended: no move can change the board
+game 282: 7240 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 313: 7332 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 316: 2968 points, best tile 256, 253 moves, 28 calls, ended: no move can change the board
+game 308: 7312 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 311: 4120 points, best tile 256, 330 moves, 40 calls, ended: 3 replies in a row moved nothing
+game 307: 7228 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 310: 7252 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 305: 7336 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 318: 3308 points, best tile 256, 278 moves, 31 calls, ended: no move can change the board
+game 301: 7332 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 309: 4020 points, best tile 256, 328 moves, 36 calls, ended: no move can change the board
+game 319: 4996 points, best tile 512, 350 moves, 38 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 322: 2404 points, best tile 256, 203 moves, 22 calls, ended: no move can change the board
+game 315: 3724 points, best tile 256, 310 moves, 35 calls, ended: no move can change the board
+game 317: 4248 points, best tile 256, 349 moves, 38 calls, ended: no move can change the board
+game 324: 2004 points, best tile 128, 205 moves, 22 calls, ended: no move can change the board
+game 323: 3224 points, best tile 256, 269 moves, 29 calls, ended: no move can change the board
+game 314: 7284 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 321: 5464 points, best tile 512, 383 moves, 41 calls, ended: no move can change the board
+game 332: 2240 points, best tile 256, 181 moves, 19 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 326: 3960 points, best tile 256, 325 moves, 37 calls, ended: no move can change the board
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+game 334: 2500 points, best tile 256, 213 moves, 25 calls, ended: 3 replies in a row moved nothing
+game 325: 4760 points, best tile 256, 383 moves, 42 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response (<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>); retrying in 20s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+game 327: 5576 points, best tile 512, 398 moves, 42 calls, ended: no move can change the board
+game 320: 6504 points, best tile 512, 469 moves, 51 calls, ended: no move can change the board
+game 328: 2944 points, best tile 256, 234 moves, 28 calls, ended: 3 replies in a row moved nothing
+game 343: 3844 points, best tile 256, 307 moves, 36 calls, ended: 3 replies in a row moved nothing
+game 340: 3016 points, best tile 256, 243 moves, 26 calls, ended: no move can change the board
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+game 341: 3428 points, best tile 256, 281 moves, 29 calls, ended: no move can change the board
+game 335: 7376 points, best tile 512, 500 moves, 58 calls, ended: limit reached (500 moves, 58 calls)
+game 333: 7452 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 330: 4988 points, best tile 512, 357 moves, 41 calls, ended: no move can change the board
+game 329: 6708 points, best tile 512, 466 moves, 52 calls, ended: no move can change the board
+game 331: 7312 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 342: 1256 points, best tile 128, 119 moves, 16 calls, ended: 3 replies in a row moved nothing
+game 345: 2504 points, best tile 256, 217 moves, 23 calls, ended: no move can change the board
+game 346: 3188 points, best tile 256, 266 moves, 28 calls, ended: no move can change the board
+game 347: 1560 points, best tile 128, 159 moves, 17 calls, ended: no move can change the board
+game 336: 6576 points, best tile 512, 481 moves, 52 calls, ended: no move can change the board
+game 338: 3940 points, best tile 256, 324 moves, 35 calls, ended: no move can change the board
+game 337: 4232 points, best tile 256, 350 moves, 38 calls, ended: no move can change the board
+game 354: 1492 points, best tile 128, 155 moves, 17 calls, ended: no move can change the board
+game 339: 5704 points, best tile 512, 394 moves, 43 calls, ended: no move can change the board
+game 355: 1500 points, best tile 128, 151 moves, 17 calls, ended: no move can change the board
+game 351: 2924 points, best tile 256, 258 moves, 28 calls, ended: no move can change the board
+game 348: 3228 points, best tile 256, 263 moves, 28 calls, ended: no move can change the board
+game 353: 3916 points, best tile 256, 319 moves, 35 calls, ended: no move can change the board
+game 361: 4236 points, best tile 256, 348 moves, 38 calls, ended: no move can change the board
+game 344: 7320 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 362: 1748 points, best tile 128, 174 moves, 19 calls, ended: no move can change the board
+game 356: 3180 points, best tile 256, 262 moves, 28 calls, ended: no move can change the board
+game 358: 3788 points, best tile 256, 302 moves, 32 calls, ended: no move can change the board
+game 352: 2652 points, best tile 128, 252 moves, 27 calls, ended: no move can change the board
+game 359: 3472 points, best tile 256, 288 moves, 31 calls, ended: no move can change the board
+game 363: 3536 points, best tile 256, 300 moves, 32 calls, ended: no move can change the board
+game 364: 4708 points, best tile 512, 331 moves, 36 calls, ended: no move can change the board
+game 368: 3640 points, best tile 256, 307 moves, 34 calls, ended: no move can change the board
+game 366: 2224 points, best tile 128, 206 moves, 22 calls, ended: no move can change the board
+game 357: 3680 points, best tile 256, 317 moves, 35 calls, ended: no move can change the board
+game 369: 2028 points, best tile 128, 209 moves, 24 calls, ended: no move can change the board
+game 367: 3820 points, best tile 256, 320 moves, 37 calls, ended: no move can change the board
+game 350: 6764 points, best tile 512, 465 moves, 53 calls, ended: no move can change the board
+game 370: 1800 points, best tile 128, 179 moves, 19 calls, ended: no move can change the board
+game 349: 5828 points, best tile 256, 458 moves, 51 calls, ended: no move can change the board
+game 374: 2452 points, best tile 256, 212 moves, 24 calls, ended: no move can change the board
+game 360: 5452 points, best tile 512, 379 moves, 42 calls, ended: no move can change the board
+game 376: 3160 points, best tile 256, 258 moves, 28 calls, ended: no move can change the board
+game 382: 2464 points, best tile 256, 206 moves, 24 calls, ended: 3 replies in a row moved nothing
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 372: 3580 points, best tile 256, 303 moves, 33 calls, ended: no move can change the board
+game 373: 2864 points, best tile 256, 248 moves, 27 calls, ended: no move can change the board
+game 380: 3264 points, best tile 256, 274 moves, 30 calls, ended: no move can change the board
+game 384: 1984 points, best tile 128, 202 moves, 22 calls, ended: no move can change the board
+game 377: 5596 points, best tile 512, 398 moves, 43 calls, ended: no move can change the board
+game 371: 6700 points, best tile 512, 442 moves, 50 calls, ended: 3 replies in a row moved nothing
+game 392: 580 points, best tile 64, 67 moves, 10 calls, ended: 3 replies in a row moved nothing
+game 365: 7256 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 378: 7464 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 375: 5888 points, best tile 512, 426 moves, 48 calls, ended: no move can change the board
+game 383: 3800 points, best tile 256, 331 moves, 36 calls, ended: no move can change the board
+game 387: 5744 points, best tile 512, 409 moves, 43 calls, ended: no move can change the board
+game 386: 7380 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 379: 7380 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 385: 4220 points, best tile 256, 346 moves, 37 calls, ended: no move can change the board
+game 391: 3632 points, best tile 256, 296 moves, 32 calls, ended: no move can change the board
+game 389: 6228 points, best tile 512, 443 moves, 49 calls, ended: no move can change the board
+game 381: 5964 points, best tile 512, 437 moves, 49 calls, ended: no move can change the board
+game 401: 1464 points, best tile 128, 151 moves, 16 calls, ended: no move can change the board
+game 400: 1444 points, best tile 128, 150 moves, 16 calls, ended: no move can change the board
+game 388: 7316 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 393: 6036 points, best tile 512, 432 moves, 47 calls, ended: no move can change the board
+game 396: 2500 points, best tile 256, 210 moves, 23 calls, ended: no move can change the board
+game 398: 4104 points, best tile 256, 343 moves, 37 calls, ended: no move can change the board
+game 394: 6780 points, best tile 512, 470 moves, 53 calls, ended: no move can change the board
+game 403: 2940 points, best tile 256, 230 moves, 27 calls, ended: 3 replies in a row moved nothing
+game 390: 5872 points, best tile 512, 422 moves, 46 calls, ended: no move can change the board
+game 395: 7152 points, best tile 512, 498 moves, 55 calls, ended: no move can change the board
+game 397: 7020 points, best tile 512, 486 moves, 53 calls, ended: no move can change the board
+game 402: 6668 points, best tile 512, 467 moves, 51 calls, ended: no move can change the board
+game 409: 1660 points, best tile 128, 166 moves, 17 calls, ended: no move can change the board
+game 410: 3428 points, best tile 256, 292 moves, 31 calls, ended: no move can change the board
+game 399: 7312 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 406: 3524 points, best tile 256, 300 moves, 34 calls, ended: no move can change the board
+game 412: 2972 points, best tile 256, 241 moves, 26 calls, ended: no move can change the board
+game 414: 4228 points, best tile 256, 347 moves, 37 calls, ended: no move can change the board
+game 404: 4264 points, best tile 256, 352 moves, 38 calls, ended: no move can change the board
+game 408: 7288 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 405: 6952 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 411: 7268 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 421: 7080 points, best tile 512, 494 moves, 53 calls, ended: no move can change the board
+game 416: 6916 points, best tile 512, 486 moves, 52 calls, ended: no move can change the board
+game 417: 6556 points, best tile 512, 441 moves, 50 calls, ended: 3 replies in a row moved nothing
+game 419: 5608 points, best tile 512, 400 moves, 45 calls, ended: no move can change the board
+game 407: 7212 points, best tile 512, 490 moves, 54 calls, ended: no move can change the board
+game 420: 6796 points, best tile 512, 471 moves, 51 calls, ended: no move can change the board
+game 413: 7336 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 415: 5884 points, best tile 512, 414 moves, 45 calls, ended: no move can change the board
+game 423: 4048 points, best tile 256, 334 moves, 37 calls, ended: no move can change the board
+game 424: 3176 points, best tile 256, 263 moves, 28 calls, ended: no move can change the board
+game 425: 3908 points, best tile 256, 327 moves, 36 calls, ended: no move can change the board
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+Traceback (most recent call last):
+  File "C:\Users\tredc\renbu-merge\harness.py", line 304, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\tredc\renbu-merge\harness.py", line 271, in main
+    results.append(future.result())
+                   ~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 395, in __get_result
+    raise self._exception
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "C:\Users\tredc\renbu-merge\harness.py", line 168, in play
+    reply, t_in, t_out, cost = call_model(prompt, args)
+                               ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\tredc\renbu-merge\harness.py", line 130, in call_model
+    with urllib.request.urlopen(req, timeout=90) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\urllib\request.py", line 487, in open
+    response = self._open(req, data)
+  File "C:\Python314\Lib\urllib\request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "C:\Python314\Lib\urllib\request.py", line 464, in _call_chain
+    result = func(*args)
+  File "C:\Python314\Lib\urllib\request.py", line 1369, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\urllib\request.py", line 1325, in do_open
+    r = h.getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Python314\Lib\ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ssl.SSLError: [SSL: SSLV3_ALERT_BAD_RECORD_MAC] sslv3 alert bad record mac (_ssl.c:2710)

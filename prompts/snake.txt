@@ -1,0 +1,32 @@
+{board}
+
+You are playing 2048. Pick the best first move by working out what LEFT, RIGHT and DOWN would each do, then comparing them. Work in one pass, no re-checking.
+
+SQUASH a list of 4 cells: drop the dots, then from the front merge two equal neighbours into their sum (each tile merges at most once), then pad with dots at the end.
+Examples: "2 2 4 ." -> "4 4 . ."   "4 4 4 4" -> "8 8 . ."   ". 2 . 2" -> "4 . . ."   "2 4 2 4" -> "2 4 2 4"
+
+Step 1. Copy the board as rows R1 (top) to R4 (bottom), 4 cells each.
+
+Step 2. For each move write the 4 new rows, top to bottom:
+- LEFT: squash each row.
+- RIGHT: reverse each row, squash it, reverse it back.
+- DOWN: for each column k write (R4[k] R3[k] R2[k] R1[k]), bottom first, and squash it. The squashed column's 1st cell goes in R4, 2nd in R3, 3rd in R2, 4th in R1.
+If a move gives exactly the same rows as the board, write "no change" and skip it.
+
+Step 3. For each changed move write its SNAKE: R4 left to right, then R3 right to left, then R2 left to right, then R1 right to left (16 cells, "." counts as 0).
+
+Step 4. The best move has the bigger SNAKE: compare cell by cell from the start, and the first bigger cell wins. If two are equal, prefer DOWN, then LEFT, then RIGHT. If no move changes the board, the best move is UP.
+
+Worked example. Board:
+R1: 2 . . .
+R2: 2 . . .
+R3: 16 . 2 .
+R4: 2 64 4 4
+LEFT rows: 2 . . . | 2 . . . | 16 2 . . | 2 64 8 .   SNAKE: 2 64 8 . . . 2 16 2 . . . . . . 2
+RIGHT rows: . . . 2 | . . . 2 | . . 16 2 | . 2 64 8   SNAKE: . 2 64 8 2 16 . . . . . 2 2 . . .
+DOWN columns: (2 16 2 2)->(2 16 4 .), (64 . . .)->(64 . . .), (4 2 . .)->(4 2 . .), (4 . . .)->(4 . . .)
+DOWN rows: . . . . | 4 . . . | 16 . 2 . | 2 64 4 4   SNAKE: 2 64 4 4 . 2 . 16 4 . . . . . . .
+Compare: LEFT 2 64 8 ... beats DOWN 2 64 4 ... (8 > 4) and RIGHT (. < 2). Best: LEFT.
+
+Step 5. Stop after the comparison. Do not work out any more moves. End with exactly three words inside the tags: the best move, then DOWN, then LEFT. No numbers inside the tags.
+For the worked example that is: <moves>LEFT DOWN LEFT</moves>

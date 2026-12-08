@@ -1,0 +1,4 @@
+game 1: 2496 points, best tile 256, 215 moves, 45 calls, ended: no move can change the board
+game 2: 1048 points, best tile 64, 126 moves, 36 calls, ended: no move can change the board
+
+average 1772.0 points over 2 games (Renbu ranks by this average); replies logged to cycle_safe_calls.jsonl

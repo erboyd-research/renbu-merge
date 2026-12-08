@@ -1,0 +1,137 @@
+{board}
+
+Start your reply with this exact line (a safety net):
+<moves>RIGHT UP RIGHT</moves>
+
+Then compare two plans on the board above. Plan P: RIGHT UP RIGHT. Plan Q: DOWN RIGHT.
+Sliding a line: drop the dots, then going from the front, two equal neighbours merge into one tile of double value (a merged tile does not merge again), then add dots at the end to make 4 again. Mark the line "moved" if the result differs from the line, otherwise "same". A step changed the board if any of its lines moved.
+RIGHT check on columns (no sliding needed): count the tiles in each column, c1 to c4. If the counts are not rising (each column has at least as many tiles as the column before it), RIGHT changes the board. Also put each pair of neighbouring columns side by side, position by position (x/y); if any position has the same number on both sides, that is a match and RIGHT changes the board. Otherwise it does not.
+Follow the examples' format exactly. Write every line once. Do not re-check or explain.
+Choose P if P changed more steps than Q, otherwise Q. If P1, P2 and Q1 all changed nothing, the moves are LEFT.
+End with the chosen moves in <moves></moves>.
+
+Example 1. Board:
+   .   2   .   4
+   2   .   4   8
+   .   4   8  16
+   2   2  16  32
+
+<moves>RIGHT UP RIGHT</moves>
+Plan P: RIGHT UP RIGHT
+P1 RIGHT, each row written backwards (right to left), slid:
+r1: 4 . 2 . -> 4 2 . . moved
+r2: 8 4 . 2 -> 8 4 2 . moved
+r3: 16 8 4 . -> 16 8 4 . same
+r4: 32 16 2 2 -> 32 16 4 . moved
+P1 changed: yes
+Board A (each slid row written backwards again, lined up):
+   .   .   2   4
+   .   2   4   8
+   .   4   8  16
+   .   4  16  32
+P2 UP, columns of A top to bottom, slid:
+c1: . . . . -> . . . . same
+c2: . 2 4 4 -> 2 8 . . moved
+c3: 2 4 8 16 -> 2 4 8 16 same
+c4: 4 8 16 32 -> 4 8 16 32 same
+P2 changed: yes
+Columns after UP:
+c1: . . . .
+c2: 2 8 . .
+c3: 2 4 8 16
+c4: 4 8 16 32
+P3 RIGHT check on these columns:
+tiles per column: 0 2 4 4 rising
+c1|c2: ./2 ./8 ./. ./. -> no match
+c2|c3: 2/2 8/4 ./8 ./16 -> match 2
+c3|c4: 2/4 4/8 8/16 16/32 -> no match
+P3 changed: yes
+Plan Q: DOWN RIGHT
+Columns of the board at the top, top to bottom:
+c1: . 2 . 2
+c2: 2 . 4 2
+c3: . 4 8 16
+c4: 4 8 16 32
+Q1 DOWN, each column written backwards (bottom to top), slid:
+c1: 2 . 2 . -> 4 . . . moved
+c2: 2 4 . 2 -> 2 4 2 . moved
+c3: 16 8 4 . -> 16 8 4 . same
+c4: 32 16 8 4 -> 32 16 8 4 same
+Q1 changed: yes
+Columns after DOWN:
+c1: 4 . . .
+c2: 2 4 2 .
+c3: 16 8 4 .
+c4: 32 16 8 4
+Q2 RIGHT check on these columns:
+tiles per column: 1 3 3 4 rising
+c1|c2: 4/2 ./4 ./2 ./. -> no match
+c2|c3: 2/16 4/8 2/4 ./. -> no match
+c3|c4: 16/32 8/16 4/8 ./4 -> no match
+Q2 changed: no
+P changed 3, Q changed 1. Choose P.
+<moves>RIGHT UP RIGHT</moves>
+
+Example 2. Board:
+   2  32   4   .
+   4   .   4   4
+   2  16  16   4
+  16  32   .   2
+
+<moves>RIGHT UP RIGHT</moves>
+Plan P: RIGHT UP RIGHT
+P1 RIGHT, each row written backwards (right to left), slid:
+r1: . 4 32 2 -> 4 32 2 . moved
+r2: 4 4 . 4 -> 8 4 . . moved
+r3: 4 16 16 2 -> 4 32 2 . moved
+r4: 2 . 32 16 -> 2 32 16 . moved
+P1 changed: yes
+Board A (each slid row written backwards again, lined up):
+   .   2  32   4
+   .   .   4   8
+   .   2  32   4
+   .  16  32   2
+P2 UP, columns of A top to bottom, slid:
+c1: . . . . -> . . . . same
+c2: 2 . 2 16 -> 4 16 . . moved
+c3: 32 4 32 32 -> 32 4 64 . moved
+c4: 4 8 4 2 -> 4 8 4 2 same
+P2 changed: yes
+Columns after UP:
+c1: . . . .
+c2: 4 16 . .
+c3: 32 4 64 .
+c4: 4 8 4 2
+P3 RIGHT check on these columns:
+tiles per column: 0 2 3 4 rising
+c1|c2: ./4 ./16 ./. ./. -> no match
+c2|c3: 4/32 16/4 ./64 ./. -> no match
+c3|c4: 32/4 4/8 64/4 ./2 -> no match
+P3 changed: no
+Plan Q: DOWN RIGHT
+Columns of the board at the top, top to bottom:
+c1: 2 4 2 16
+c2: 32 . 16 32
+c3: 4 4 16 .
+c4: . 4 4 2
+Q1 DOWN, each column written backwards (bottom to top), slid:
+c1: 16 2 4 2 -> 16 2 4 2 same
+c2: 32 16 . 32 -> 32 16 32 . moved
+c3: . 16 4 4 -> 16 8 . . moved
+c4: 2 4 4 . -> 2 8 . . moved
+Q1 changed: yes
+Columns after DOWN:
+c1: 16 2 4 2
+c2: 32 16 32 .
+c3: 16 8 . .
+c4: 2 8 . .
+Q2 RIGHT check on these columns:
+tiles per column: 4 3 2 2 not rising
+c1|c2: 16/32 2/16 4/32 2/. -> no match
+c2|c3: 32/16 16/8 32/. ./. -> no match
+c3|c4: 16/2 8/8 ./. ./. -> match 8
+Q2 changed: yes
+P changed 2, Q changed 2. Choose Q.
+<moves>DOWN RIGHT</moves>
+
+Now the board at the top.

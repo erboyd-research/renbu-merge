@@ -1,0 +1,2 @@
+You are playing 2048. Do not study the board. Reply with exactly this line and nothing else:
+<moves>RIGHT UP RIGHT DOWN RIGHT UP RIGHT DOWN RIGHT UP</moves>

@@ -1,0 +1,5 @@
+game 8: 1440 points, best tile 128, 139 moves, 58 calls, ended: 3 replies in a row moved nothing
+game 7: 1948 points, best tile 128, 190 moves, 80 calls, ended: no move can change the board
+game 12: 1976 points, best tile 128, 198 moves, 80 calls, ended: no move can change the board
+game 5: 1912 points, best tile 128, 191 moves, 85 calls, ended: no move can change the board
+game 20: 2160 points, best tile 128, 200 moves, 94 calls, ended: no move can change the board

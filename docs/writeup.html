@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renbu Merge Write-up</title>
+<meta name="claude:search" content="A write-up of a 2048 prompt-writing contest entry: the score history, the winning prompt's one-cell rule, every experiment and its result, and an open investigation into why the hidden test games scored differently from the simulator. Styled like the 2048 game board, with warm beige tiles and an orange accent. A project report or lab notebook summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a project write-up, conclusion first, every fact kept
+   IDEA the 2048 board itself: warm tile colours, rounded tiles, the score box
+   PICTURE score history as tiles climbing past the rivals' lines
+   COLOUR beige board #bbada0, tile cream, orange #f65e3b accent, gold #edc22e for first place
+   TYPE Rubik (rounded, like the game's lettering) + Inter
+   LAYOUT title and score boxes across the top, chart full width beneath; sections in one 1100px column */
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f3,#1c1a17);--ink:light-dark(#2b2822,#efe9df);--mute:light-dark(#6b645a,#b3aa9c);--board:light-dark(#bbada0,#4a4239);--cell:light-dark(#d6cdc4,#5c534a);--tile:light-dark(#eee4da,#6e6255);--rule:light-dark(#e2dbd0,#3a352f);--panel:light-dark(#f3eee6,#25221e);--or:#f65e3b;--gold:#edc22e;--amber:#f2b179}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin:22px 0 8px}
+p{max-width:70ch;margin:0 0 12px}
+.lede{font-size:18px;margin-top:14px}
+.top{background:light-dark(#7a6552,#3d3229);color:#fff}
+.top .lede{color:#fff}
+.top a{color:#fff}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin-top:22px}
+.score{background:color-mix(in srgb,#000 22%,light-dark(#7a6552,#3d3229));border-radius:8px;padding:10px 14px}
+.score span{display:block;font-size:13px;opacity:.9}
+.score b{display:block;font:800 clamp(24px,3vw,32px)/1.1 Rubik,sans-serif;white-space:nowrap}
+.score.win{background:var(--gold);color:#2b2822}
+.fig{position:relative;min-height:360px;margin-top:20px;background:var(--panel);border-radius:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;background:var(--panel)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tile);outline:2px solid var(--or)}
+section{border-bottom:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--board);padding:8px;border-radius:8px;max-width:320px}
+.board i{aspect-ratio:1;border-radius:5px;background:var(--cell);display:grid;place-items:center;font:700 20px Rubik,sans-serif;font-style:normal;color:#776e65}
+.board i.t{background:var(--tile)}
+.board i.hit{background:var(--or);color:#fff;box-shadow:0 0 0 3px var(--gold)}
+.moves{font:600 14px/1.5 Inter,sans-serif;margin:6px 0 14px}
+.moves code{background:var(--panel);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.me td{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.pos{color:light-dark(#1d7a3a,#7fd49a);font-weight:600}
+.neg{color:light-dark(#b8361a,#ff8a6e);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.step{background:var(--panel);border-radius:8px;padding:14px 16px}
+.step b{font:700 15px Rubik,sans-serif;display:block;margin-bottom:4px}
+.step p{font-size:15px;margin:0}
+.bars{display:grid;gap:14px}
+.bar-row{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;align-items:center}
+.bar-row .lab{font-weight:600;font-size:14px}
+.bar{position:relative;height:22px;background:var(--panel);border-radius:4px;margin:3px 0}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.bar em{position:absolute;right:6px;top:2px;font:600 13px Inter;font-style:normal;white-space:nowrap}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.checks li::before{content:"";width:22px;height:22px;border-radius:5px;background:var(--tile);margin-top:2px}
+.checks li.ok::before{background:var(--amber)}
+.checks li.open::before{background:var(--or)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px;flex:none;max-width:45%}.bar-row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.tile-in{animation:pop .5s ease-out both}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<h1>Renbu Merge: first place, and one open question</h1>
+<p class="lede"><b>left_cell</b> scored <b>5,449.8</b> on Renbu's 75 hidden qualifier games, first of 8 and 240 points ahead of Nicolas. It came from redoing the pattern search with real one-move escapes. One question stays open: the hidden games favoured cell_escape over blind_escape about five times more than our simulator did, and engine, model and luck are ruled out.</p>
+<div class="scores">
+<div class="score win"><span>Best score (submission #11)</span><b>5,449.8</b></div>
+<div class="score"><span>Rank today</span><b>1 of 8</b></div>
+<div class="score"><span>Lead over 2nd (Nicolas Raoul)</span><b>+240.0</b></div>
+<div class="score"><span>Qualifier closes at 14:59 UTC</span><b>Dec 18</b></div>
+</div>
+</div>
+</header>
+<nav class="scroll" aria-label="Sections">
+<a href="#history">Score history</a><a href="#prompt">Winning prompt</a><a href="#path">How we got here</a><a href="#findings">What the tests showed</a><a href="#versions">Versions</a><a href="#open">Open question</a><a href="#tools">Tools and data</a><a href="#next">Next</a>
+</nav>
+
+<section class="band" id="history">
+<div class="wrap">
+<h2>Eleven submissions, from 77 points to 5,449.8</h2>
+<p>Each tile is one Renbu submission. The dashed lines are the rivals' best scores on the Dec 7, 22:30 UTC leaderboard. The last three submissions came from the simulator-led work and are the only ones above Nicolas.</p>
+<div class="fig"><svg id="hist" role="img" aria-label="Score of each of the ten submissions, with rivals' best scores as lines"></svg></div>
+<div class="key"><span><i style="background:var(--tile)"></i>earlier prompts</span><span><i style="background:var(--amber)"></i>blind patterns (#7, #8)</span><span><i style="background:var(--or)"></i>cell_escape, left_escape (#9, #10)</span><span><i style="background:var(--gold)"></i>left_cell (#11, best)</span></div>
+<div class="scroll" style="margin-top:18px"><table>
+<thead><tr><th>Player</th><th class="n">Best score</th><th class="n">Calls per game</th><th class="n">Output tokens</th></tr></thead>
+<tbody>
+<tr class="me"><td>You (left_cell, #11)</td><td class="n">5,449.8</td><td class="n">49.0</td><td class="n">294K</td></tr>
+<tr><td>Nicolas Raoul</td><td class="n">5,209.8</td><td class="n">117.3</td><td class="n">2.12M</td></tr>
+<tr><td>Sika</td><td class="n">4,894.6</td><td class="n">44.4</td><td class="n">190K</td></tr>
+<tr><td>Haru</td><td class="n">4,702.0</td><td class="n">51.9</td><td class="n">881K</td></tr>
+<tr><td>Arpit Khandelwal</td><td class="n">4,002.0</td><td class="n">82.5</td><td class="n">503K</td></tr>
+<tr><td>Madhu</td><td class="n">3,862.6</td><td class="n">34.3</td><td class="n">43.2K</td></tr>
+<tr><td>Ken</td><td class="n">335.0</td><td class="n">31.3</td><td class="n">2.19M</td></tr>
+<tr><td>xdu</td><td class="n">314.7</td><td class="n">45.9</td><td class="n">168K</td></tr>
+</tbody></table></div>
+<p class="note">Renbu's qualifier leaderboard, Dec 7, 22:30 UTC (also in results.db). The top 5 advance to the final. Ties are broken by fewer calls, then fewer tokens.</p>
+</div>
+</section>
+
+<section class="band" id="prompt">
+<div class="wrap two">
+<div>
+<h2>The best prompt reads one cell</h2>
+<div class="board" aria-label="A 4 by 4 board with the top-left cell highlighted">
+<i class="hit">?</i><i class="t">4</i><i class="t">8</i><i class="t">2</i>
+<i class="t">16</i><i class="t">32</i><i></i><i></i>
+<i class="t">64</i><i class="t">4</i><i class="t">2</i><i></i>
+<i class="t">128</i><i class="t">2</i><i></i><i></i>
+</div>
+<p class="note">The highlighted cell (top-left corner) is the only thing left_cell asks Gemma to look at. cell_escape, the previous best, read the bottom row's third cell and stacked right.</p>
+</div>
+<div>
+<p>Gemma 4 26B with thinking off is reliable at copying and at reading one cell. It is weak at planning, counting and working out future boards. So <b>left_cell</b> asks for nothing else:</p>
+<h3>1. Did the board change?</h3>
+<p>The model copies the board into its notes each call. If the new board is identical, the last reply did nothing, so it plays one escape move:</p>
+<p class="moves"><code>RIGHT</code></p>
+<h3>2. Otherwise, read the cell</h3>
+<p class="moves">Empty: <code>DOWN LEFT LEFT UP LEFT DOWN LEFT LEFT UP LEFT</code><br>Holds a number: <code>LEFT UP LEFT DOWN LEFT UP LEFT DOWN LEFT UP</code></p>
+<p>The corner is empty on the first call and again in about a third of games, usually right after a RIGHT escape; those replies are where the gain comes from. Gemma followed it on 99.9% of calls over 100 test games, and a Renbu Try matched the simulator on all 63 calls. On the hidden games it played 8.17 moves per call (perfect play: 8.11) with no dead replies. In the simulator it beats cell_escape by about 290 points a game; on the hidden games by +156 ± 300.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="path">
+<div class="wrap">
+<h2>How we got here: three waves of work</h2>
+<div class="steps">
+<div class="step"><b>Before Dec 6</b><p>Rule-based prompts on Renbu: 3,697.1, then several failed tries (77.0 to 2,810.6). Lookahead prompts, where the model works out boards, were right about 84% of the time and scored about 1,900.</p></div>
+<div class="step"><b>Dec 6–7: simulator and blind patterns</b><p>A local harness that replays Renbu's game exactly, plus a no-model simulator. The blind pattern <code>RIGHT UP RIGHT DOWN…</code> scored 4,064.1. Adding the notes stall escape (blind_escape) gave 4,170.8.</p></div>
+<div class="step"><b>Dec 7: measurement wave</b><p>Results database, fidelity and per-mismatch cost, a 2x2 on 500 games, a sweep of moves per reply, a block ablation, a bootstrap forecast, pattern searches, tests. cell_escape held up through all of it.</p></div>
+<div class="step"><b>Dec 7 evening: results and the gap</b><p>cell_escape 5,293.8 (1st), left_escape 5,238.7. Both were about 1,100 above blind_escape, where the simulator said about +180. Scraped per-game data, Try-page engine checks and a generator fit followed.</p></div>
+<div class="step"><b>Dec 7 night: real escapes</b><p>The pattern search had scored every pattern with a multi-move escape no prompt plays. Redone with one-move escapes, it found left_cell: 5,449.8 on Renbu.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="findings">
+<div class="wrap">
+<h2>What the tests showed: simple, faithful prompts win</h2>
+<p>Effects are paired differences on the same games. "Perfect play" means the rule played by the simulator with no model; "model" means Gemma through OpenRouter.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Idea</th><th>Result</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Moves per reply</td><td>10 is best. 8: <span class="neg">−128</span>, 6: <span class="neg">−177</span>, 9: <span class="neg">−871</span>, 2: <span class="neg">−3,052</span> (perfect play, 6,000 games)</td><td>Keep 10</td></tr>
+<tr><td>Notes stall escape</td><td><span class="pos">+154 ± 10</span> perfect play; <span class="pos">+219 ± 44</span> with the model (2x2)</td><td>Keep</td></tr>
+<tr><td>Reasoning lines (corner, empty count, valid moves)</td><td>About <span class="neg">−250</span> a game. Empty counts were right 52–57% of the time, valid moves 55–59%</td><td>Rejected</td></tr>
+<tr><td>Prompt blocks</td><td>Example removed: −0 ± 70. One-line format: −10 ± 75. Both: <span class="neg">−83 ± 88</span></td><td>Format bullets carry the fidelity</td></tr>
+<tr><td>Plan carried in notes (3 moves per reply)</td><td>Six versions, 18–39% of calls on the intended moves: Gemma copies its notes instead of advancing a step</td><td>Rejected</td></tr>
+<tr><td>Choosing between patterns from the board</td><td>An oracle gained +3,550, but only by seeing future tiles. Honestly: +34 to +73 per decision, and no board rule beat the one-cell rule</td><td>Near its ceiling</td></tr>
+<tr><td>Pattern search, first run</td><td>Everything landed at about 4,730–4,740, but every pattern was scored with an escape that plays up to three extra moves</td><td>Redone (next row)</td></tr>
+<tr><td>Pattern search redone with real one-move escapes (2,232 cycles, 1,440 cell checks)</td><td>New best: read the <b>top-left cell</b>; empty → <code>DLLULDLLUL</code>, else left_escape's pattern. <span class="pos">+100 ± 32</span> and <span class="pos">+150 ± 32</span> over left_escape on two independent 6,000-game sets; about <span class="pos">+290</span> over cell_escape</td><td>Built as <code>left_cell.txt</code>: 99.9% fidelity on 100 games; a Renbu Try matched the simulator on all 63 calls. Submit next</td></tr>
+<tr><td>left_escape as written (RIGHT once when stuck)</td><td><span class="pos">+199 ± 34</span> over cell_escape (perfect play, 6,000 games). An earlier "tie" used a different escape</td><td>Corrected Dec 7</td></tr>
+<tr><td>Two submissions of equal strength</td><td>P(beat 4,170.8): 86% for the better of two, 72% for one</td><td>Done: #9 and #10</td></tr>
+<tr><td>left_cell on Renbu (#11)</td><td><b>5,449.8</b>; on the same hidden games <span class="pos">+156 ± 300</span> vs cell_escape and <span class="pos">+211 ± 289</span> vs left_escape</td><td>New best</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="versions">
+<div class="wrap">
+<h2>Versions: cell_escape stayed on top</h2>
+<div class="scroll"><table>
+<thead><tr><th>Version</th><th>What changed</th><th class="n">Games</th><th class="n">Average</th><th class="n">Fidelity</th><th class="n">Lost to slips</th><th class="n">Tokens in/out</th></tr></thead>
+<tbody>
+<tr class="me"><td>cell_escape</td><td>cell rule + notes escape</td><td class="n">500</td><td class="n">4,793</td><td class="n">99.8%</td><td class="n">−13</td><td class="n">427 / 79</td></tr>
+<tr><td>cell_only</td><td>no notes, no escape</td><td class="n">500</td><td class="n">4,574</td><td class="n">100.0%</td><td class="n">+4</td><td class="n">238 / 25</td></tr>
+<tr><td>reason_cell</td><td>reasoning lines, no notes</td><td class="n">500</td><td class="n">4,522</td><td class="n">95.5%</td><td class="n">+258</td><td class="n">366 / 46</td></tr>
+<tr><td>reason_cell_notes</td><td>reasoning lines + notes</td><td class="n">500</td><td class="n">4,536</td><td class="n">87.3%</td><td class="n">+245</td><td class="n">508 / 98</td></tr>
+<tr><td>left_escape</td><td>blind pattern mirrored to the left</td><td class="n">100</td><td class="n">4,944</td><td class="n">99.1%</td><td class="n">≈0</td><td class="n">348 / 71</td></tr>
+<tr><td>abl_no_example</td><td>cell_escape without the example</td><td class="n">100</td><td class="n">5,046</td><td class="n">99.8%</td><td class="n">+45</td><td class="n">347 / 79</td></tr>
+<tr><td>abl_bare</td><td>one-line format, no example</td><td class="n">100</td><td class="n">4,963</td><td class="n">99.4%</td><td class="n">+128</td><td class="n">321 / 79</td></tr>
+<tr><td>plan3 (best screen)</td><td>3-4-3 moves per call, plan in notes</td><td class="n">5</td><td class="n">934</td><td class="n">39.3%</td><td class="n">—</td><td class="n">536 / 75</td></tr>
+</tbody></table></div>
+<p class="note">Model runs on generated games (gen-2026-500); 100-game rows use the first 100 of them, so compare them with each other, not with the 500-game rows. "Lost to slips": points per game lost to replies that differed from the rule, each replayed from the same position.</p>
+</div>
+</section>
+
+<section class="band" id="open">
+<div class="wrap">
+<h2>Open question: the hidden games favour cell_escape five times more than the simulator does</h2>
+<p>On Renbu's hidden games, cell_escape beat blind_escape by <b>+1,123 ± 295</b>. On 6,000 simulated games the gap is <b>+180 ± 34</b>. This stays on the list as a further iteration, after first place.</p>
+<div class="bars" id="bars"></div>
+<div class="key"><span><i style="background:var(--or)"></i>Renbu hidden games (75)</span><span><i style="background:var(--board)"></i>Simulator, perfect play (6,000)</span></div>
+<div class="two" style="margin-top:26px">
+<div>
+<h3>Ruled out</h3>
+<ul class="checks">
+<li class="ok"><span><b>Model execution.</b> Moves per call on Renbu match perfect play (9.01 / 9.12 / 8.17 against 9.01 / 9.13 / 8.13), with no dead replies in 225 games.</span></li>
+<li class="ok"><span><b>Renbu's engine and model.</b> Three free Try games matched the simulator call by call: cell_escape on public game #4 (7,288 points, 54 of 54 calls), blind_escape on #11 (7,184, 54 of 54) and cell_escape on #8 (2,716, 24 of 24).</span></li>
+<li class="ok"><span><b>Tile data.</b> The 20 public games match our generator: 10.0% fours, even spread over all 16 cells, no patterns between consecutive tiles.</span></li>
+<li class="ok"><span><b>Luck, under our generator.</b> A gap this big turns up in 0.07% of random 75-game samples, and both gaps together in 0.02%.</span></li>
+<li class="ok"><span><b>Simple generator changes.</b> 44 variants (share of fours, where tiles land, the original 2048's random empty cell). The best still only reaches +524.</span></li>
+<li class="ok"><span><b>Repeated games.</b> All 75 hidden games are distinct.</span></li>
+<li class="open"><span><b>Still open:</b> an unusual draw, or some property of the qualifier games that per-game totals can't show. If Renbu publishes the qualifier games, replaying all three submissions on them settles it.</span></li>
+</ul>
+</div>
+<div>
+<h3>Generator fit (fit.py, 2,000 games per variant)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Variant</th><th class="n">Distance</th><th class="n">cell − blind</th></tr></thead>
+<tbody>
+<tr class="me"><td>Hidden set (target)</td><td class="n">—</td><td class="n">+1,123</td></tr>
+<tr><td>Top row, 20% fours (best)</td><td class="n">39.5</td><td class="n">+524</td></tr>
+<tr><td>Right half, 10%</td><td class="n">42.2</td><td class="n">+125</td></tr>
+<tr><td>Top half, 20%</td><td class="n">42.9</td><td class="n">+348</td></tr>
+<tr><td>Uniform, 10% (our generator)</td><td class="n">55.3</td><td class="n">+136</td></tr>
+<tr><td>Original 2048, 10%</td><td class="n">131.7</td><td class="n">+135</td></tr>
+</tbody></table></div>
+<p class="note">Distance: sum of squared gaps in standard errors over 11 statistics (three averages, two gaps, games reaching 500 moves, games with a 512 tile). A good fit would be about 11–20.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="tools">
+<div class="wrap">
+<h2>Tools and data: everything is logged and replayable</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>File</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>harness.py</code></td><td>Plays Renbu's game with Gemma (OpenRouter or Gemini), many games in parallel; logs every call</td></tr>
+<tr><td><code>sim.py</code></td><td>Plays rules with no model; patterns by name (<code>pat:LULDLULDLU</code>); paired comparisons</td></tr>
+<tr><td><code>metrics.py</code>, <code>viewer.py</code></td><td>Fidelity, points lost, per-slip replay cost; a page per run with every call</td></tr>
+<tr><td><code>results.db</code>, <code>report.py</code></td><td>Every run, game and model call; submissions, Renbu per-game results, Try runs, decisions; <code>report.html</code></td></tr>
+<tr><td><code>search.py</code></td><td>Pattern search in stages (cycles, cell checks, confirm on new games) with one-move escapes</td></tr>
+<tr><td><code>bootstrap.py</code></td><td>Chance of beating a score on 75 hidden games</td></tr>
+<tr><td><code>gen_games.py</code>, <code>fit.py</code></td><td>Generated games in Renbu's format; generator variants fitted to the hidden results</td></tr>
+<tr><td><code>tests/</code></td><td>41 tests (engine, rules, escapes, replays, metrics, bootstrap, database, fit); all pass</td></tr>
+<tr><td><code>data/renbu/</code></td><td>Per-game results of submissions #8–#11 and the four Try games' calls</td></tr>
+<tr><td><code>docs/patchnotes.md</code></td><td>The full change log, before and after each wave</td></tr>
+</tbody></table></div>
+<p class="note">Model runs logged in results.db cost about $4.90 in all, on an OpenRouter key with a $10 limit.</p>
+</div>
+</section>
+
+<section class="band" id="next">
+<div class="wrap">
+<h2>Next: defend the lead, keep the question open</h2>
+<p>Chance of each final place, by simulation (final set assumed to be 75 games): <b>1st about 44%, 2nd 32%, 3rd 18%, 4th–5th 6%</b>. That is the average of two cases: scores at face value (67% / 25% / 7% / 1%) and the final playing like our simulator (20% / 40% / 29% / 11%).</p>
+<ul class="checks">
+<li><span><b>left_cell goes to the final</b> unless a new submission beats 5,449.8. The final plays each finalist's best qualifier submission on new games, and left_cell is also the best rule in the simulator.</span></li>
+<li><span><b>Nicolas is 240 behind</b> with 117 calls a game; Haru climbed to 4,702.0. Watch the leaderboard until Dec 18, 14:59 UTC.</span></li>
+<li><span><b>Limits:</b> 3 submissions a day (none left today), 5 free Try games a day (2 left today); both reset at 15:00 UTC.</span></li>
+<li class="open"><span><b>Open iteration:</b> why the hidden games favour cell and left stacking. Replay on the qualifier games if Renbu publishes them.</span></li>
+</ul>
+</div>
+</section>
+<footer class="band"><div class="wrap">Written Dec 7, 2026 from docs/patchnotes.md and results.db.</div></footer>
+
+<script>
+{
+const subs=[[1,3697.1,"earlier"],[2,2810.6,"earlier"],[3,3697.1,"earlier"],[4,1669.0,"earlier"],[5,77.0,"earlier"],[6,387.1,"earlier"],[7,4064.1,"blind_rurd"],[8,4170.8,"blind_escape"],[9,5293.8,"cell_escape"],[10,5238.7,"left_escape"],[11,5449.8,"left_cell"]];
+const rivals=[["Nicolas 5,209.8",5209.8],["Sika 4,894.6",4894.6],["Haru 4,702.0",4702.0]];
+const fill=n=>n===11?"var(--gold)":n>=9?"var(--or)":n>=7?"var(--amber)":"var(--tile)";
+const s=document.getElementById("hist");
+const fmt=v=>v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+const L=narrow?40:52,R=narrow?92:120,T=28,B=46,top=6000;
+const k=subs.length,x=i=>L+(i-0.5)*(W-L-R)/k,y=v=>T+(1-v/top)*(H-T-B);
+const sz=Math.min(46,(W-L-R)/k-8);
+let g="";
+for(let v=0;v<=top;v+=narrow?2000:1000)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v.toLocaleString("en-US")}</text>`;
+let ly=-99;
+rivals.forEach(([n,v])=>{const yy=Math.max(y(v)+4,ly+16);ly=yy;g+=`<line x1="${L}" x2="${W-R+6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--mute)" stroke-dasharray="5 4"/><text x="${W-R+10}" y="${yy}">${narrow?n.split(" ")[0]:n}</text>`});
+let best=0,path="";
+subs.forEach(([n,v])=>{best=Math.max(best,v);path+=`${path?"L":"M"}${x(n)} ${y(best)}`;});
+g+=`<path d="${path}" fill="none" stroke="var(--board)" stroke-width="2.5"/>`;
+subs.forEach(([n,v,name])=>{
+const cx=x(n),cy=Math.min(y(v),y(0)-sz/2-2);
+g+=`<g class="tile-in" style="animation-delay:${n*60}ms;transform-origin:${cx}px ${cy}px"><rect x="${cx-sz/2}" y="${cy-sz/2}" width="${sz}" height="${sz}" rx="5" fill="${fill(n)}"/></g>`;
+if(n===8||n===11||(!narrow&&(n===7||n===1)))g+=`<text x="${cx}" y="${cy-sz/2-7}" text-anchor="middle" font-weight="600">${fmt(v)}</text>`;
+if(n===9&&!narrow)g+=`<text x="${cx}" y="${cy+sz/2+17}" text-anchor="middle" font-weight="600">${fmt(v)}</text>`;
+g+=`<text x="${cx}" y="${H-B+20}" text-anchor="middle">#${n}</text>`;
+});
+g+=`<text x="${x(11)}" y="${H-B+38}" text-anchor="end" fill="var(--mute)">${narrow?"":"left_cell"}</text>`;
+s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const rows=[["blind_escape",4171,4549],["cell_escape",5294,4729],["left_escape",5239,4927]];
+const max=6000;
+document.getElementById("bars").innerHTML=rows.map(([n,h,m])=>`<div class="bar-row"><div class="lab">${n}</div><div><div class="bar"><i style="width:${h/max*100}%;background:var(--or)"></i><em>${h.toLocaleString("en-US")}</em></div><div class="bar"><i style="width:${m/max*100}%;background:var(--board)"></i><em>${m.toLocaleString("en-US")}</em></div></div></div>`).join("")+`<div class="bar-row"><div class="lab">cell − blind</div><div><div class="bar"><i style="width:${1123/max*100}%;background:var(--or)"></i><em>+1,123 ± 295</em></div><div class="bar"><i style="width:${180/max*100}%;background:var(--board)"></i><em>+180 ± 34</em></div></div></div>`;
+}
+</script>
+</body>
+</html>

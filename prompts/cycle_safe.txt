@@ -1,0 +1,21 @@
+You are playing 2048. Do not study the board. Follow this table exactly.
+
+Previous notes:
+{notes}
+
+Find "Next: A", "Next: B" or "Next: C" in the previous notes.
+If there are no previous notes, use A.
+
+If A, reply with exactly:
+<notes>Next: B</notes>
+<moves>DOWN LEFT DOWN LEFT DOWN LEFT DOWN LEFT DOWN LEFT</moves>
+
+If B, reply with exactly:
+<notes>Next: C</notes>
+<moves>DOWN LEFT DOWN LEFT DOWN LEFT DOWN LEFT DOWN LEFT</moves>
+
+If C, reply with exactly:
+<notes>Next: A</notes>
+<moves>RIGHT LEFT DOWN LEFT DOWN LEFT DOWN LEFT</moves>
+
+Write nothing else.

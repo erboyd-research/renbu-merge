@@ -1,0 +1,13 @@
+{board}
+
+You are playing 2048. Do not plan. Follow these steps exactly.
+1. Look at the bottom row of the board above and its third cell (the second cell from the right).
+   - If that cell is "." (empty), the moves are: DOWN RIGHT UP RIGHT DOWN RIGHT UP RIGHT DOWN RIGHT
+   - If that cell holds a number, the moves are: UP RIGHT DOWN RIGHT UP RIGHT DOWN RIGHT UP RIGHT
+
+Your reply must have exactly two parts, always with the tags:
+- the line Bottom row third cell: followed by that cell ("." or its number)
+- the moves inside <moves> and </moves>
+Write nothing else. Example:
+Bottom row third cell: 2
+<moves>UP RIGHT DOWN RIGHT UP RIGHT DOWN RIGHT UP RIGHT</moves>

@@ -1,0 +1,156 @@
+game 2: 1668 points, best tile 128, 173 moves, 19 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response (<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>); retrying in 10s]
+  [no response (<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>); retrying in 10s]
+game 4: 3476 points, best tile 256, 289 moves, 31 calls, ended: no move can change the board
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response (<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+game 1: 3820 points, best tile 256, 312 moves, 34 calls, ended: no move can change the board
+game 11: 2460 points, best tile 256, 209 moves, 23 calls, ended: no move can change the board
+game 9: 5768 points, best tile 512, 416 moves, 47 calls, ended: no move can change the board
+game 3: 4208 points, best tile 256, 343 moves, 38 calls, ended: no move can change the board
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+game 7: 5064 points, best tile 512, 362 moves, 40 calls, ended: no move can change the board
+game 5: 3728 points, best tile 256, 318 moves, 34 calls, ended: no move can change the board
+game 6: 6804 points, best tile 512, 475 moves, 53 calls, ended: no move can change the board
+game 13: 2504 points, best tile 256, 214 moves, 23 calls, ended: no move can change the board
+game 8: 6752 points, best tile 512, 467 moves, 51 calls, ended: no move can change the board
+game 16: 6332 points, best tile 512, 439 moves, 51 calls, ended: 3 replies in a row moved nothing
+game 17: 2584 points, best tile 256, 222 moves, 24 calls, ended: no move can change the board
+game 12: 6664 points, best tile 512, 458 moves, 51 calls, ended: no move can change the board
+game 15: 4108 points, best tile 256, 344 moves, 39 calls, ended: no move can change the board
+game 18: 5656 points, best tile 512, 401 moves, 43 calls, ended: no move can change the board
+game 10: 6944 points, best tile 512, 483 moves, 52 calls, ended: no move can change the board
+game 19: 7228 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 20: 3508 points, best tile 256, 292 moves, 31 calls, ended: no move can change the board
+game 24: 3672 points, best tile 256, 315 moves, 34 calls, ended: no move can change the board
+game 14: 7268 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 26: 3300 points, best tile 256, 266 moves, 28 calls, ended: no move can change the board
+game 22: 3248 points, best tile 256, 269 moves, 29 calls, ended: no move can change the board
+game 21: 2864 points, best tile 256, 247 moves, 28 calls, ended: no move can change the board
+game 23: 2288 points, best tile 256, 196 moves, 21 calls, ended: no move can change the board
+game 29: 3656 points, best tile 256, 311 moves, 34 calls, ended: no move can change the board
+game 25: 5248 points, best tile 512, 367 moves, 40 calls, ended: no move can change the board
+game 28: 7332 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 31: 3496 points, best tile 256, 294 moves, 31 calls, ended: no move can change the board
+game 32: 6364 points, best tile 512, 450 moves, 48 calls, ended: no move can change the board
+game 36: 3064 points, best tile 256, 276 moves, 31 calls, ended: no move can change the board
+game 30: 6960 points, best tile 512, 482 moves, 52 calls, ended: no move can change the board
+game 27: 7336 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 38: 3432 points, best tile 256, 282 moves, 31 calls, ended: no move can change the board
+game 33: 6068 points, best tile 512, 426 moves, 46 calls, ended: no move can change the board
+game 34: 6960 points, best tile 512, 482 moves, 53 calls, ended: no move can change the board
+game 37: 6864 points, best tile 512, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 40: 3412 points, best tile 256, 282 moves, 33 calls, ended: no move can change the board
+game 35: 7332 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 42: 6272 points, best tile 512, 439 moves, 48 calls, ended: no move can change the board
+game 43: 5784 points, best tile 512, 417 moves, 45 calls, ended: no move can change the board
+game 39: 6412 points, best tile 512, 433 moves, 50 calls, ended: 3 replies in a row moved nothing
+game 45: 5800 points, best tile 512, 409 moves, 45 calls, ended: no move can change the board
+game 41: 6472 points, best tile 512, 461 moves, 51 calls, ended: no move can change the board
+game 44: 5884 points, best tile 512, 421 moves, 47 calls, ended: no move can change the board
+game 49: 2816 points, best tile 256, 238 moves, 26 calls, ended: no move can change the board
+game 46: 4872 points, best tile 512, 345 moves, 39 calls, ended: no move can change the board
+game 47: 3480 points, best tile 256, 293 moves, 35 calls, ended: no move can change the board
+game 48: 7336 points, best tile 512, 500 moves, 56 calls, ended: limit reached (500 moves, 56 calls)
+game 50: 7264 points, best tile 512, 500 moves, 54 calls, ended: limit reached (500 moves, 54 calls)
+game 51: 6108 points, best tile 512, 444 moves, 48 calls, ended: no move can change the board
+game 52: 7488 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 58: 4852 points, best tile 512, 331 moves, 35 calls, ended: no move can change the board
+game 55: 6504 points, best tile 512, 425 moves, 49 calls, ended: 3 replies in a row moved nothing
+game 53: 5592 points, best tile 512, 397 moves, 43 calls, ended: no move can change the board
+game 56: 6124 points, best tile 512, 449 moves, 49 calls, ended: no move can change the board
+game 57: 7232 points, best tile 512, 500 moves, 53 calls, ended: limit reached (500 moves, 53 calls)
+game 60: 2268 points, best tile 128, 215 moves, 24 calls, ended: no move can change the board
+game 64: 3176 points, best tile 256, 262 moves, 29 calls, ended: no move can change the board
+game 66: 2452 points, best tile 256, 211 moves, 22 calls, ended: no move can change the board
+game 62: 3216 points, best tile 256, 274 moves, 30 calls, ended: no move can change the board
+  [no response (Remote end closed connection without response); retrying in 10s]
+game 59: 9364 points, best tile 1024, 500 moves, 55 calls, ended: limit reached (500 moves, 55 calls)
+game 65: 3580 points, best tile 256, 299 moves, 33 calls, ended: no move can change the board
+game 54: 7268 points, best tile 512, 500 moves, 58 calls, ended: limit reached (500 moves, 58 calls)
+game 63: 4724 points, best tile 512, 326 moves, 35 calls, ended: no move can change the board
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response ([WinError 10054] An existing connection was forcibly closed by the remote host); retrying in 10s]
+game 61: 5256 points, best tile 512, 371 moves, 40 calls, ended: no move can change the board
+game 68: 4384 points, best tile 256, 369 moves, 41 calls, ended: no move can change the board
+game 69: 5000 points, best tile 256, 385 moves, 42 calls, ended: no move can change the board
+game 67: 6192 points, best tile 512, 439 moves, 48 calls, ended: no move can change the board
+game 73: 3588 points, best tile 256, 300 moves, 33 calls, ended: no move can change the board
+game 70: 5924 points, best tile 512, 424 moves, 47 calls, ended: no move can change the board
+  [no response ([WinError 10054] An existing connection was forcibly closed by the remote host); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+  [no response (Remote end closed connection without response); retrying in 10s]
+Traceback (most recent call last):
+  File "C:\Users\tredc\renbu-merge\harness.py", line 304, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\tredc\renbu-merge\harness.py", line 271, in main
+    results.append(future.result())
+                   ~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 395, in __get_result
+    raise self._exception
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "C:\Users\tredc\renbu-merge\harness.py", line 168, in play
+    reply, t_in, t_out, cost = call_model(prompt, args)
+                               ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\tredc\renbu-merge\harness.py", line 130, in call_model
+    with urllib.request.urlopen(req, timeout=90) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\urllib\request.py", line 487, in open
+    response = self._open(req, data)
+  File "C:\Python314\Lib\urllib\request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "C:\Python314\Lib\urllib\request.py", line 464, in _call_chain
+    result = func(*args)
+  File "C:\Python314\Lib\urllib\request.py", line 1369, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\urllib\request.py", line 1325, in do_open
+    r = h.getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Python314\Lib\ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ssl.SSLError: [SSL: SSLV3_ALERT_BAD_RECORD_MAC] sslv3 alert bad record mac (_ssl.c:2710)

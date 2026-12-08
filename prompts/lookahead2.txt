@@ -1,0 +1,76 @@
+{board}
+
+You are playing 2048. Compare two short plans by working them out on the board above.
+Plan A: RIGHT UP RIGHT DOWN
+Plan B: RIGHT DOWN RIGHT UP
+Both start with the same RIGHT, so work it out once.
+
+How a move works on one line of 4 cells:
+- RIGHT works on rows (r1 is the top row). UP and DOWN work on columns (c1 is the left column), each written top to bottom.
+- Tiles slide toward the side of the move (RIGHT: right end, UP: front, DOWN: back). Two equal tiles that meet merge into one tile of double value, even with dots between them. Merging starts at the side of the move, and a new tile does not merge again.
+- No new tiles appear while you work out a plan.
+
+Format, exactly like the example: one line per row or column, "before -> after", with (+value) when tiles merge. After UP or DOWN, also write the board as rows. Then write "changed" or "same", and the points of that move.
+Write every line once. Do not re-check, explain or say "wait".
+Then for each plan: changed = how many of its 4 moves changed the board, points = the sum.
+Choose the plan with more changed moves. If equal, the one with more points. If still equal, A.
+If no move of either plan changes the board, the moves are LEFT.
+
+Example board:
+. 2 . 4
+2 . 4 8
+. 4 8 16
+2 2 16 32
+
+RIGHT:
+r1: . 2 . 4 -> . . 2 4
+r2: 2 . 4 8 -> . 2 4 8
+r3: . 4 8 16 -> . 4 8 16
+r4: 2 2 16 32 -> . 4 16 32 (+4)
+changed, points 4
+A UP:
+c1: . . . . -> . . . .
+c2: . 2 4 4 -> 2 8 . . (+8)
+c3: 2 4 8 16 -> 2 4 8 16
+c4: 4 8 16 32 -> 4 8 16 32
+board: . 2 2 4 / . 8 4 8 / . . 8 16 / . . 16 32
+changed, points 8
+A RIGHT:
+r1: . 2 2 4 -> . . 4 4 (+4)
+r2: . 8 4 8 -> . 8 4 8
+r3: . . 8 16 -> . . 8 16
+r4: . . 16 32 -> . . 16 32
+changed, points 4
+A DOWN:
+c1: . . . . -> . . . .
+c2: . 8 . . -> . . . 8
+c3: 4 4 8 16 -> . 8 8 16 (+8)
+c4: 4 8 16 32 -> 4 8 16 32
+board: . . . 4 / . . 8 8 / . . 8 16 / . 8 16 32
+changed, points 8
+A: changed 4, points 24
+B DOWN:
+c1: . . . . -> . . . .
+c2: . 2 4 4 -> . . 2 8 (+8)
+c3: 2 4 8 16 -> 2 4 8 16
+c4: 4 8 16 32 -> 4 8 16 32
+board: . . 2 4 / . . 4 8 / . 2 8 16 / . 8 16 32
+changed, points 8
+B RIGHT:
+r1: . . 2 4 -> . . 2 4
+r2: . . 4 8 -> . . 4 8
+r3: . 2 8 16 -> . 2 8 16
+r4: . 8 16 32 -> . 8 16 32
+same, points 0
+B UP:
+c1: . . . . -> . . . .
+c2: . . 2 8 -> 2 8 . .
+c3: 2 4 8 16 -> 2 4 8 16
+c4: 4 8 16 32 -> 4 8 16 32
+board: . 2 2 4 / . 8 4 8 / . . 8 16 / . . 16 32
+changed, points 0
+B: changed 3, points 12
+Choose A.
+<moves>RIGHT UP RIGHT DOWN</moves>
+
+Now do the same for the board at the top, then write the chosen plan in <moves></moves>.

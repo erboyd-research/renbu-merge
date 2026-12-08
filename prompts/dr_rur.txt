@@ -1,0 +1,76 @@
+{board}
+
+Start your reply with this exact line (a safety net):
+<moves>RIGHT UP RIGHT</moves>
+
+Then compare two plans on the board above. Plan P: RIGHT UP RIGHT. Plan Q: DOWN RIGHT.
+
+How to slide a line to the front: drop the dots, then going from the front, two equal neighbours merge into one tile of double value (a merged tile does not merge again), then add dots at the end to make 4 again.
+- RIGHT: take each row read from right to left and slide it to the front.
+- UP: take each column read from top to bottom and slide it to the front.
+- DOWN: take each column read from bottom to top and slide it to the front.
+A move changed the board if any line's result differs from the line.
+To write the board after a move, put each slid line back where it came from (RIGHT: write it right to left again; UP: item 1 goes in r1; DOWN: item 1 goes in r4).
+
+Follow the example's format exactly. Write every line once. Do not re-check or explain.
+Choose P if P changed more moves than Q, otherwise Q. If RIGHT, UP and DOWN change nothing at all, the moves are LEFT.
+End with the chosen moves in <moves></moves>.
+
+Example. Board:
+r1: . 2 . 4
+r2: 2 . 4 8
+r3: . 4 8 16
+r4: 2 2 16 32
+
+<moves>RIGHT UP RIGHT</moves>
+Plan P: RIGHT UP RIGHT
+RIGHT (each row read right to left, slid to the front):
+r1: 4 . 2 . -> 4 2 . .
+r2: 8 4 . 2 -> 8 4 2 .
+r3: 16 8 4 . -> 16 8 4 .
+r4: 32 16 2 2 -> 32 16 4 .
+RIGHT changed: yes
+board after RIGHT:
+r1: . . 2 4
+r2: . 2 4 8
+r3: . 4 8 16
+r4: . 4 16 32
+UP (each column read top to bottom, slid to the front):
+c1: . . . . -> . . . .
+c2: . 2 4 4 -> 2 8 . .
+c3: 2 4 8 16 -> 2 4 8 16
+c4: 4 8 16 32 -> 4 8 16 32
+UP changed: yes
+board after UP:
+r1: . 2 2 4
+r2: . 8 4 8
+r3: . . 8 16
+r4: . . 16 32
+RIGHT (each row read right to left, slid to the front):
+r1: 4 2 2 . -> 4 4 . .
+r2: 8 4 8 . -> 8 4 8 .
+r3: 16 8 . . -> 16 8 . .
+r4: 32 16 . . -> 32 16 . .
+RIGHT changed: yes
+Plan Q: DOWN RIGHT
+DOWN (each column read bottom to top, slid to the front):
+c1: 2 . 2 . -> 4 . . .
+c2: 2 4 . 2 -> 2 4 2 .
+c3: 16 8 4 . -> 16 8 4 .
+c4: 32 16 8 4 -> 32 16 8 4
+DOWN changed: yes
+board after DOWN:
+r1: . . . 4
+r2: . 2 4 8
+r3: . 4 8 16
+r4: 4 2 16 32
+RIGHT (each row read right to left, slid to the front):
+r1: 4 . . . -> 4 . . .
+r2: 8 4 2 . -> 8 4 2 .
+r3: 16 8 4 . -> 16 8 4 .
+r4: 32 16 2 4 -> 32 16 2 4
+RIGHT changed: no
+P changed 3, Q changed 1. Choose P.
+<moves>RIGHT UP RIGHT</moves>
+
+Now the board at the top.

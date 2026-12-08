@@ -1,0 +1,11 @@
+{board}
+
+You are playing 2048. Tiles slide as far as they can; two equal tiles that meet merge into their sum and score points.
+
+Strategy:
+- Keep the biggest tile in the bottom-left corner. Keep the bottom row full, biggest on the left.
+- Prefer a move that merges two equal tiles, especially in the bottom row.
+- If DOWN and LEFT would both move nothing, the best move is RIGHT. If RIGHT also moves nothing, it is UP.
+
+Look at the board. In one short sentence, name the best first move and why. Then write that move followed by DOWN LEFT DOWN LEFT inside the tags.
+For example, if the best move is LEFT: <moves>LEFT DOWN LEFT DOWN LEFT</moves>

@@ -1,0 +1,25 @@
+  [HTTP 503; retrying in 10s]
+  [HTTP 503; retrying in 10s]
+  [HTTP 503; retrying in 10s]
+  [HTTP 503; retrying in 10s]
+game 1: 1836 points, best tile 128, 183 moves, 37 calls, ended: no move can change the board
+  [HTTP 503; retrying in 10s]
+  [HTTP 503; retrying in 10s]
+  [HTTP 503; retrying in 10s]
+  [HTTP 503; retrying in 20s]
+  [HTTP 503; retrying in 30s]
+  [HTTP 503; retrying in 40s]
+  [HTTP 503; retrying in 10s]
+  [HTTP 503; retrying in 10s]
+  [HTTP 503; retrying in 10s]
+  [HTTP 503; retrying in 20s]
+  [HTTP 503; retrying in 30s]
+  [HTTP 503; retrying in 40s]
+  [HTTP 503; retrying in 10s]
+  [HTTP 503; retrying in 10s]
+  [HTTP 503; retrying in 20s]
+  [HTTP 503; retrying in 30s]
+  [HTTP 503; retrying in 10s]
+game 2: 1496 points, best tile 128, 158 moves, 30 calls, ended: no move can change the board
+
+average 1666.0 points over 2 games (Renbu ranks by this average); replies logged to nicolas_b_60.jsonl

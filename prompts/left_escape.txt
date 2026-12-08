@@ -1,0 +1,23 @@
+{board}
+
+Previous notes:
+{notes}
+
+You are playing 2048. Do not study the board or plan. Follow these steps exactly.
+1. Compare the 4 rows of the board above with the 4 rows in the previous notes.
+2. If the previous notes hold exactly the same 4 rows, the board did not change, so the moves are: RIGHT
+3. Otherwise (any number is different, or there are no previous notes), the moves are: LEFT UP LEFT DOWN LEFT UP LEFT DOWN LEFT UP
+
+Your reply must have exactly three parts, always with the tags:
+- the line Same: yes or Same: no
+- the moves inside <moves> and </moves>
+- the board's 4 rows copied inside <notes> and </notes>
+Write nothing else. Example:
+Same: no
+<moves>LEFT UP LEFT DOWN LEFT UP LEFT DOWN LEFT UP</moves>
+<notes>
+   8   4   .   2
+  32  16   .   .
+  64   4   2   .
+ 128   2   .   .
+</notes>

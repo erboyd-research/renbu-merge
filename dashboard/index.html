@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renbu Merge: runs</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --s1: #257de0; --s2: #f47230; --pos: #257de0; --neg: #ec4647; --mid: #efefef;
+  --good: #006c10; --bad: #dc3c3d; --hover: rgba(37,125,224,0.08);
+  --t1: #cce3fd; --t2: #b6d5f8; --t3: #9dc8f7; --t4: #84b9f3; --t5: #6aabf1; --t6: #519ced;
+  --t7: #338ced; --t8: #257de0; --t9: #2370cd; --t10: #1b64be; --t11: #1757ac; --t12: #0f4a96; --t13: #0e3d7e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --pos: #338ced; --neg: #eb6263; --mid: #383838;
+    --good: #53c556; --bad: #eb6263; --hover: rgba(51,140,237,0.14);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--page); color: var(--ink); min-height: 100vh; }
+header { padding: 20px 24px 0; max-width: 1240px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 0; }
+.sub { color: var(--ink-2); margin: 2px 0 0; }
+nav { display: flex; gap: 4px; margin: 16px 0 0; border-bottom: 1px solid var(--grid); }
+nav button { font: inherit; background: none; border: 0; padding: 8px 14px; color: var(--ink-2); cursor: pointer; border-bottom: 2px solid transparent; }
+nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--s1); font-weight: 600; }
+main { max-width: 1240px; margin: 0 auto; padding: 16px 24px 48px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 16px; margin: 0 0 16px; }
+.card h2 { font-size: 15px; margin: 0 0 2px; }
+.card .sub { margin-bottom: 10px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 16px; }
+.tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 12px 14px; }
+.tile span { display: block; color: var(--ink-2); font-size: 12px; }
+.tile b { display: block; font-size: 24px; font-weight: 650; margin: 2px 0; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+select, input[type=search] { font: inherit; padding: 5px 8px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface); color: var(--ink); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th { color: var(--ink-2); font-weight: 600; font-size: 12px; }
+td.l, th.l { text-align: left; } td.wrap { white-space: normal; max-width: 420px; color: var(--ink-2); }
+tr.click { cursor: pointer; } tr.click:hover, tr.click:focus { background: var(--hover); outline: none; }
+tr.sel { background: var(--hover); }
+.good { color: var(--good); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; }
+svg text { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg .lbl { fill: var(--ink); font-size: 12px; }
+.legend { display: flex; gap: 16px; color: var(--ink-2); font-size: 12px; margin: 0 0 6px; }
+.legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; }
+.legend i.dot { width: 8px; height: 8px; border-radius: 50%; }
+#tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--ring); border-radius: 8px; padding: 8px 10px; box-shadow: 0 4px 16px rgba(0,0,0,.12); font-size: 12px; display: none; z-index: 10; max-width: 320px; }
+#tip b { font-size: 14px; }
+#tip .k { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 6px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.split > * { min-width: 0; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--grid); padding: 6px; border-radius: 10px; width: 100%; max-width: 320px; aspect-ratio: 1; }
+.board div { border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: 20px; background: var(--surface); color: var(--ink); font-variant-numeric: tabular-nums; }
+.board div.dk { color: #ffffff; }
+.moves { font: 13px ui-monospace, monospace; display: flex; gap: 3px; flex-wrap: wrap; }
+.moves span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 4px; background: var(--mid); }
+.moves span.miss { background: var(--neg); color: #fff; }
+.ctrl { display: flex; gap: 6px; align-items: center; margin: 10px 0; }
+.ctrl button { font: inherit; padding: 4px 10px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.ctrl input[type=range] { flex: 1; }
+pre.reply { white-space: pre-wrap; font: 12px ui-monospace, monospace; background: var(--page); padding: 8px; border-radius: 6px; margin: 6px 0 0; max-height: 220px; overflow: auto; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.badge.ok { background: var(--mid); color: var(--good); } .badge.no { background: var(--neg); color: #fff; }
+.empty { color: var(--ink-2); padding: 24px 0; text-align: center; }
+.prompt { white-space: pre-wrap; font: 12px ui-monospace, monospace; background: var(--page); padding: 10px; border-radius: 6px; max-height: 260px; overflow: auto; }
+details summary { cursor: pointer; color: var(--s1); margin: 8px 0; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <h1>Renbu Merge: runs</h1>
+  <p class="sub" id="gen"></p>
+  <nav role="tablist">
+    <button role="tab" data-view="overview">Overview</button>
+    <button role="tab" data-view="model">Gemma runs</button>
+    <button role="tab" data-view="sim">Simulator runs</button>
+    <button role="tab" data-view="compare">Compare</button>
+  </nav>
+</header>
+<main id="main"></main>
+<div id="tip" role="status"></div>
+</div>
+<script>
+"use strict";
+let S = null;
+const main = document.getElementById("main");
+const tip = document.getElementById("tip");
+const NS = "http://www.w3.org/2000/svg";
+const fmt = (v, d = 0) => v == null || Number.isNaN(v) ? "–" : v.toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d });
+const sign = (v, d = 0) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v), d);
+const pct = v => v == null ? "–" : (v * 100).toFixed(1) + "%";
+const short = s => (s || "").replace(/\.jsonl$/, "");
+
+function el(tag, attrs = {}, ...kids) {
+  const n = tag.startsWith("svg:") ? document.createElementNS(NS, tag.slice(4)) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+}
+function card(title, sub, ...kids) { return el("section", { class: "card" }, el("h2", { text: title }), sub ? el("p", { class: "sub", text: sub }) : null, ...kids); }
+
+function showTip(evt, lines) {
+  tip.replaceChildren(...lines.map(([val, label, color]) => el("div", {},
+    color ? el("span", { class: "k", style: `background:${color}` }) : null, el("b", { text: val }), " ", el("span", { text: label }))));
+  tip.style.display = "block";
+  const x = Math.min(evt.clientX + 14, innerWidth - tip.offsetWidth - 8);
+  const y = Math.min(evt.clientY + 14, innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+
+function niceTicks(lo, hi, n = 5) {
+  const span = hi - lo || 1, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+
+// Generic chart frame: one y axis, gridlines, returns scale helpers.
+function frame(w, h, ylo, yhi, { left = 52, right = 16, top = 10, bottom = 28, yfmt = v => fmt(v) } = {}) {
+  const svg = el("svg:svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", role: "img" });
+  const y = v => top + (h - top - bottom) * (1 - (v - ylo) / (yhi - ylo || 1));
+  for (const t of niceTicks(ylo, yhi)) {
+    svg.append(el("svg:line", { x1: left, x2: w - right, y1: y(t), y2: y(t), stroke: "var(--grid)" }));
+    svg.append(el("svg:text", { x: left - 6, y: y(t) + 4, "text-anchor": "end", text: yfmt(t) }));
+  }
+  return { svg, y, left, right, top, bottom, w, h, plotW: w - left - right };
+}
+
+// ---------- Overview ----------
+function overview() {
+  const subs = S.submissions, best = subs.reduce((a, b) => (b.renbu_score > (a ? a.renbu_score : -1) ? b : a), null);
+  const lb = S.leaderboard, me = lb.findIndex(b => b.is_me);
+  const models = S.runs.filter(r => r.kind === "model" && r.n_games >= 20);
+  const lastModel = models[models.length - 1];
+  const sims = S.runs.filter(r => r.kind === "sim");
+  const tiles = [
+    ["Best on Renbu", best ? fmt(best.renbu_score, 1) : "–", best ? best.prompt_name : ""],
+    ["Qualifier rank", me >= 0 ? `${me + 1} of ${lb.length}` : "–", "top 5 reach the final"],
+    ["Latest Gemma run", lastModel ? fmt(lastModel.mean, 1) : "–", lastModel ? `${lastModel.name}, ${pct(lastModel.fidelity_exact)} exact` : ""],
+    ["Runs logged", `${models.length + 0} / ${sims.length}`, "Gemma (20+ games) / simulator"],
+  ];
+  main.replaceChildren(
+    el("div", { class: "tiles" }, ...tiles.map(([a, b, c]) => el("div", { class: "tile" }, el("span", { text: a }), el("b", { text: b }), el("span", { text: c })))),
+    card("Renbu submissions", "Qualifier score of each submission, in order. Dashed line: the next-best player on the latest leaderboard.", subsChart(subs, lb)),
+    card("Gemma against perfect play", "Each Gemma run with 20 or more games: Gemma's average (bars show ± one standard error) and the same rule played perfectly by the simulator on the same games. The gap is what slips cost.",
+      el("div", { class: "legend" }, el("span", {}, el("i", { class: "dot", style: "background:var(--s1)" }), "Gemma"), el("span", {}, el("i", { class: "dot", style: "background:var(--s2)" }), "Perfect play (simulator)")),
+      modelChart(models)),
+  );
+}
+
+function subsChart(subs, lb) {
+  if (!subs.length) return el("p", { class: "empty", text: "No submissions yet." });
+  const rival = lb.find(b => !b.is_me);
+  const vals = subs.map(s => s.renbu_score).concat(rival ? [rival.score] : []);
+  const f = frame(760, 240, 0, Math.max(...vals) * 1.1, { bottom: 40 });
+  const x = i => f.left + f.plotW * (i + 0.5) / subs.length;
+  if (rival) {
+    f.svg.append(el("svg:line", { x1: f.left, x2: f.w - f.right, y1: f.y(rival.score), y2: f.y(rival.score), stroke: "var(--ink-2)", "stroke-dasharray": "4 4" }));
+    f.svg.append(el("svg:text", { x: f.left + 4, y: f.y(rival.score) + 14, "text-anchor": "start", class: "lbl", text: `${rival.player} ${fmt(rival.score, 1)}` }));
+  }
+  f.svg.append(el("svg:polyline", { points: subs.map((s, i) => `${x(i)},${f.y(s.renbu_score)}`).join(" "), fill: "none", stroke: "var(--s1)", "stroke-width": 2 }));
+  let bestSoFar = -1;
+  subs.forEach((s, i) => {
+    const isBest = s.renbu_score > bestSoFar; bestSoFar = Math.max(bestSoFar, s.renbu_score);
+    f.svg.append(el("svg:circle", { cx: x(i), cy: f.y(s.renbu_score), r: 5, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }));
+    if (isBest && i > 0) f.svg.append(el("svg:text", { x: x(i), y: f.y(s.renbu_score) - 10, "text-anchor": "middle", class: "lbl", text: fmt(s.renbu_score, 1) }));
+    f.svg.append(el("svg:text", { x: x(i), y: f.h - 22, "text-anchor": "middle", text: `#${i + 1}` }));
+    f.svg.append(el("svg:rect", { x: x(i) - 20, y: f.top, width: 40, height: f.h - f.top - f.bottom, fill: "transparent", tabindex: 0,
+      onpointermove: e => showTip(e, [[fmt(s.renbu_score, 1), s.prompt_name, "var(--s1)"], [s.date, s.note || ""]]), onpointerleave: hideTip,
+      onfocus: e => showTip({ clientX: e.target.getBoundingClientRect().x, clientY: e.target.getBoundingClientRect().y }, [[fmt(s.renbu_score, 1), s.prompt_name]]), onblur: hideTip }));
+  });
+  return f.svg;
+}
+
+function modelChart(models) {
+  if (!models.length) return el("p", { class: "empty", text: "No Gemma runs with 20+ games." });
+  const vals = models.flatMap(r => [r.mean + (r.se || 0), r.mean - (r.se || 0), r.ideal_mean || r.mean]);
+  const lo = Math.max(0, Math.min(...vals) * 0.9), hi = Math.max(...vals) * 1.05;
+  const f = frame(760, 300, lo, hi, { bottom: 96, left: 64 });
+  const x = i => f.left + f.plotW * (i + 0.5) / models.length;
+  models.forEach((r, i) => {
+    const cx = x(i);
+    if (r.se) f.svg.append(el("svg:line", { x1: cx, x2: cx, y1: f.y(r.mean - r.se), y2: f.y(r.mean + r.se), stroke: "var(--s1)", "stroke-width": 2, "stroke-linecap": "round" }));
+    if (r.ideal_mean != null) f.svg.append(el("svg:circle", { cx: cx + 6, cy: f.y(r.ideal_mean), r: 4.5, fill: "var(--s2)", stroke: "var(--surface)", "stroke-width": 2 }));
+    f.svg.append(el("svg:circle", { cx, cy: f.y(r.mean), r: 5, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }));
+    const t = el("svg:text", { x: cx, y: f.h - f.bottom + 12, "text-anchor": "end", transform: `rotate(-40 ${cx} ${f.h - f.bottom + 12})`, text: `${r.id} ${trunc(r.name, 16)}` });
+    f.svg.append(t);
+    f.svg.append(el("svg:rect", { x: cx - 14, y: f.top, width: 28, height: f.h - f.top - f.bottom, fill: "transparent", style: "cursor:pointer", tabindex: 0,
+      onpointermove: e => showTip(e, [[fmt(r.mean, 1), `Gemma · run ${r.id} ${r.name}`, "var(--s1)"], [fmt(r.ideal_mean, 1), "perfect play", "var(--s2)"], [pct(r.fidelity_exact), `exact · ${r.n_games} games · ${short(r.games_file)}`]]),
+      onpointerleave: hideTip, onclick: () => go("model", r.id), onkeydown: e => e.key === "Enter" && go("model", r.id) }));
+  });
+  return f.svg;
+}
+
+// ---------- Gemma runs ----------
+function modelView(selId) {
+  const runs = S.runs.filter(r => r.kind === "model").slice().reverse();
+  const tbl = el("table", {}, el("thead", {}, el("tr", {}, ...["Run", "Prompt", "Games", "Average", "Perfect play", "Exact", "Dead/game", "Cost", "Date"].map((h, i) => el("th", { class: i < 2 ? "l" : null, text: h })))));
+  const body = el("tbody");
+  for (const r of runs) {
+    body.append(el("tr", { class: "click" + (r.id === selId ? " sel" : ""), tabindex: 0, onclick: () => go("model", r.id), onkeydown: e => e.key === "Enter" && go("model", r.id) },
+      el("td", { class: "l", text: r.id }), el("td", { class: "l", text: r.name }), el("td", { text: fmt(r.n_games) }),
+      el("td", { text: fmt(r.mean, 1) }), el("td", { text: fmt(r.ideal_mean, 1) }), el("td", { text: pct(r.fidelity_exact) }),
+      el("td", { text: fmt(r.dead_per_game, 2) }), el("td", { text: r.cost_usd != null ? "$" + r.cost_usd.toFixed(2) : "–" }),
+      el("td", { text: (r.created || "").slice(0, 16).replace("T", " ") })));
+  }
+  tbl.append(body);
+  const detail = el("div", { id: "detail" });
+  main.replaceChildren(detail, card("All Gemma runs", "Newest first. Click a run to see its games and replay its calls.", el("div", { style: "overflow:auto" }, tbl)));
+  if (selId != null) runDetail(selId, detail);
+  else detail.append(el("p", { class: "empty", text: "Pick a run below." }));
+}
+
+function runDetail(id, host) {
+  const r = S.runs.find(x => x.id === id);
+  const games = S.games.filter(g => g[0] === id);
+  const tiles = [["Average", fmt(r.mean, 1), `${fmt(r.n_games)} games · ${short(r.games_file)}`], ["Perfect play", fmt(r.ideal_mean, 1), "same rule, simulator"],
+    ["Exact calls", pct(r.fidelity_exact), `${fmt(r.dead_per_game, 2)} dead replies / game`], ["Cost", r.cost_usd != null ? "$" + r.cost_usd.toFixed(2) : "–", `${fmt(r.tok_in)} in / ${fmt(r.tok_out)} out tokens per call`]];
+  const replay = el("div", {}, el("p", { class: "empty", text: "Loading calls…" }));
+  const gameTbl = el("table", {}, el("thead", {}, el("tr", {}, ...["Game", "Points", "Perfect", "Slips", "Best", "Moves", "Calls", "Ended"].map((h, i) => el("th", { class: i === 7 ? "l" : null, text: h })))));
+  const gb = el("tbody");
+  const sorted = games.slice().sort((a, b) => (b[7] - a[7]) || ((a[2] - a[3]) - (b[2] - b[3])));
+  for (const g of sorted) {
+    gb.append(el("tr", { class: "click", tabindex: 0, "data-game": g[1], onclick: () => openGame(g[1]), onkeydown: e => e.key === "Enter" && openGame(g[1]) },
+      el("td", { text: g[1] }), el("td", { text: fmt(g[2]) }), el("td", { text: fmt(g[3]) }),
+      el("td", { class: g[7] ? "bad" : null, text: fmt(g[7]) }), el("td", { text: fmt(g[4]) }), el("td", { text: fmt(g[5]) }), el("td", { text: fmt(g[6]) }), el("td", { class: "l", text: g[8] || "" })));
+  }
+  gameTbl.append(gb);
+  host.replaceChildren(
+    el("div", { class: "row" }, el("h2", { style: "margin:0;font-size:18px", text: `Run ${r.id} · ${r.name}` }), el("span", { class: "sub", text: r.note || "" })),
+    el("div", { class: "tiles" }, ...tiles.map(([a, b, c]) => el("div", { class: "tile" }, el("span", { text: a }), el("b", { text: b }), el("span", { text: c })))),
+    el("div", { class: "split" },
+      el("div", {},
+        card("Each game: Gemma against perfect play", "One dot per game. On the diagonal, Gemma scored what the rule scores when played perfectly; below it, slips cost points. Click a dot to replay that game.", scatter(games)),
+        card("Games", "Games with the most slips first.", el("div", { style: "overflow:auto;max-height:420px" }, gameTbl))),
+      card("Replay", "Step through a game call by call: the board Gemma saw, the moves it asked for, and the moves the rule intended.", replay)),
+    ...(r.prompt_text ? [el("details", {}, el("summary", { text: "Show the prompt" }), el("pre", { class: "prompt", text: r.prompt_text }))] : []));
+  let calls = null, pending = null;
+  function openGame(gid) {
+    host.querySelectorAll("tr[data-game]").forEach(tr => tr.classList.toggle("sel", +tr.dataset.game === gid));
+    if (!calls) { pending = gid; return; }
+    showReplay(replay, calls.filter(c => c[0] === gid), gid);
+  }
+  host.openGame = openGame;
+  loadCalls(id).then(c => {
+    calls = c;
+    if (!c.length) { replay.replaceChildren(el("p", { class: "empty", text: "No calls stored for this run." })); return; }
+    openGame(pending != null ? pending : (sorted[0] || [])[1]);
+  });
+}
+
+function loadCalls(id) {
+  window.RENBU_CALLS = window.RENBU_CALLS || {};
+  if (window.RENBU_CALLS[id]) return Promise.resolve(window.RENBU_CALLS[id]);
+  return new Promise(res => {
+    const s = document.createElement("script");
+    s.src = `data/calls-${id}.js?t=${Date.now()}`;
+    s.onload = () => res(window.RENBU_CALLS[id] || []);
+    s.onerror = () => res([]);
+    document.head.append(s);
+  });
+}
+
+function scatter(games) {
+  if (!games.length) return el("p", { class: "empty", text: "No games stored." });
+  const vals = games.flatMap(g => [g[2], g[3] ?? g[2]]);
+  const hi = Math.max(...vals) * 1.05;
+  const f = frame(560, 330, 0, hi, { bottom: 36, top: 26 });
+  const xs = v => f.left + f.plotW * v / hi;
+  for (const t of niceTicks(0, hi)) f.svg.append(el("svg:text", { x: xs(t), y: f.h - f.bottom + 16, "text-anchor": "middle", text: fmt(t) }));
+  f.svg.append(el("svg:text", { x: f.left + f.plotW / 2, y: f.h - 4, "text-anchor": "middle", text: "Perfect play (points)" }));
+  f.svg.append(el("svg:text", { x: f.left, y: 12, text: "Gemma (points)" }));
+  f.svg.append(el("svg:line", { x1: xs(0), y1: f.y(0), x2: xs(hi), y2: f.y(hi), stroke: "var(--axis)", "stroke-dasharray": "4 4" }));
+  for (const g of games) {
+    const cx = xs(g[3] ?? g[2]), cy = f.y(g[2]);
+    f.svg.append(el("svg:circle", { cx, cy, r: 4, fill: g[7] ? "var(--s2)" : "var(--s1)", stroke: "var(--surface)", "stroke-width": 1.5 }));
+    f.svg.append(el("svg:circle", { cx, cy, r: 12, fill: "transparent", style: "cursor:pointer",
+      onpointermove: e => showTip(e, [[fmt(g[2]), `Gemma · game ${g[1]}`, "var(--s1)"], [fmt(g[3]), "perfect play", "var(--s2)"], [fmt(g[7]), "slips"]]),
+      onpointerleave: hideTip, onclick: () => document.getElementById("detail").openGame(g[1]) }));
+  }
+  return el("div", {}, el("div", { class: "legend" }, el("span", {}, el("i", { class: "dot", style: "background:var(--s1)" }), "no slips"), el("span", {}, el("i", { class: "dot", style: "background:var(--s2)" }), "1+ slips")), f.svg);
+}
+
+const ARROW = { U: "↑", D: "↓", L: "←", R: "→" };
+function tileClass(v) {
+  if (!v) return { bg: "var(--surface)", dark: false };
+  const k = Math.min(13, Math.max(1, Math.log2(v)));
+  return { bg: `var(--t${k})`, dark: k >= 7 };
+}
+function showReplay(host, gc, gid) {
+  if (!gc.length) { host.replaceChildren(el("p", { class: "empty", text: `No calls stored for game ${gid}.` })); return; }
+  let i = 0, timer = null, cum = [];
+  gc.reduce((s, c, k) => (cum[k] = s + c[7]), 0);
+  const boardEl = el("div", { class: "board", role: "img" });
+  const info = el("div");
+  const slider = el("input", { type: "range", min: 0, max: gc.length - 1, value: 0, "aria-label": "Call", oninput: e => { i = +e.target.value; draw(); } });
+  const play = el("button", { text: "Play", onclick: () => { if (timer) stop(); else { timer = setInterval(() => { if (i >= gc.length - 1) return stop(); i++; draw(); }, 700); play.textContent = "Pause"; } } });
+  function stop() { clearInterval(timer); timer = null; play.textContent = "Play"; }
+  const nextMiss = () => { const k = gc.findIndex((c, j) => j > i && !c[5]); if (k >= 0) { i = k; draw(); } };
+  host.replaceChildren(el("p", { class: "sub", text: `Game ${gid} · ${gc.length} calls` }), boardEl,
+    el("div", { class: "ctrl" }, el("button", { text: "◀", "aria-label": "Previous call", onclick: () => { if (i > 0) { i--; draw(); } } }), play,
+      el("button", { text: "▶", "aria-label": "Next call", onclick: () => { if (i < gc.length - 1) { i++; draw(); } } }), slider),
+    el("div", { class: "ctrl" }, el("button", { text: "Next slip", onclick: nextMiss })), info);
+  function moveRow(label, s, other) {
+    return el("div", { style: "margin:6px 0" }, el("div", { class: "sub", text: label }),
+      el("div", { class: "moves" }, ...[...s].map((m, k) => el("span", { class: other && other[k] !== m ? "miss" : null, title: m, text: ARROW[m] || m }))));
+  }
+  function draw() {
+    const c = gc[i];
+    slider.value = i;
+    boardEl.setAttribute("aria-label", `Board at call ${c[1]}`);
+    boardEl.replaceChildren(...c[2].map(v => { const t = tileClass(v); return el("div", { class: t.dark ? "dk" : null, style: `background:${t.bg}`, text: v ? v : "" }); }));
+    info.replaceChildren(
+      el("div", { class: "row", style: "margin:4px 0" }, el("b", { text: `Call ${c[1]}` }), el("span", { class: "badge " + (c[5] ? "ok" : "no"), text: c[5] ? "as intended" : "slip" }),
+        el("span", { class: "sub", text: `+${fmt(c[7])} points · ${c[6]} moved · total ${fmt(cum[i])}` })),
+      moveRow("Gemma asked for", c[3], c[4]), moveRow("The rule intended", c[4]),
+      ...(c[8] ? [el("div", {}, el("div", { class: "sub", text: "Gemma's reply" }), el("pre", { class: "reply", text: c[8] }))] : []));
+  }
+  draw();
+}
+
+// ---------- Simulator runs ----------
+function simView(file) {
+  const sims = S.runs.filter(r => r.kind === "sim");
+  const files = [...new Set(sims.map(r => r.games_file))].reverse();
+  file = file || files[0];
+  const pick = el("select", { "aria-label": "Game set", onchange: e => go("sim", e.target.value) }, ...files.map(f => el("option", { value: f, selected: f === file ? "" : null, text: `${short(f)} (${sims.filter(r => r.games_file === f).length} runs)` })));
+  const rows = sims.filter(r => r.games_file === file).slice().reverse();
+  const withDelta = rows.filter(r => r.delta != null);
+  main.replaceChildren(
+    el("div", { class: "row" }, el("label", { text: "Game set " }), pick),
+    card("Difference from the baseline", "Each rule against its baseline on the same games (blue: better, red: worse; the whisker is ± two standard errors, so a whisker clear of zero is a real difference).", deltaChart(withDelta)),
+    card("Runs on this game set", "Newest first.", simTable(rows)));
+}
+
+function deltaChart(rows) {
+  if (!rows.length) return el("p", { class: "empty", text: "No paired runs on this set." });
+  const rowH = 26, w = 760, labelW = 300;
+  const ext = Math.max(...rows.map(r => Math.abs(r.delta) + 2 * (r.delta_se || 0)), 10) * 1.1;
+  const h = rows.length * rowH + 30;
+  const svg = el("svg:svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", role: "img" });
+  const x = v => labelW + (w - labelW - 20) * (v + ext) / (2 * ext);
+  for (const t of niceTicks(-ext, ext, 6)) {
+    svg.append(el("svg:line", { x1: x(t), x2: x(t), y1: 4, y2: h - 24, stroke: t === 0 ? "var(--axis)" : "var(--grid)" }));
+    svg.append(el("svg:text", { x: x(t), y: h - 8, "text-anchor": "middle", text: sign(t) }));
+  }
+  rows.forEach((r, k) => {
+    const cy = 6 + k * rowH + rowH / 2, color = r.delta >= 0 ? "var(--pos)" : "var(--neg)";
+    const x0 = x(0), x1 = x(r.delta);
+    svg.append(el("svg:text", { x: labelW - 8, y: cy + 4, "text-anchor": "end", class: "lbl", text: trunc(r.name, 44) }));
+    svg.append(el("svg:rect", { x: Math.min(x0, x1), y: cy - 7, width: Math.max(2, Math.abs(x1 - x0)), height: 14, rx: 4, fill: color }));
+    if (r.delta_se) svg.append(el("svg:line", { x1: x(r.delta - 2 * r.delta_se), x2: x(r.delta + 2 * r.delta_se), y1: cy, y2: cy, stroke: "var(--ink)", "stroke-width": 1.5 }));
+    svg.append(el("svg:rect", { x: 0, y: cy - rowH / 2, width: w, height: rowH, fill: "transparent",
+      onpointermove: e => showTip(e, [[sign(r.delta) + " ± " + fmt(r.delta_se), `vs ${r.baseline}`, color], [fmt(r.mean), `average · run ${r.id}`], [r.name, ""]]), onpointerleave: hideTip }));
+  });
+  return svg;
+}
+const trunc = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+
+function simTable(rows) {
+  const t = el("table", {}, el("thead", {}, el("tr", {}, ...["Run", "Rule", "Games", "Average", "vs baseline", "Baseline", "Note"].map((h, i) => el("th", { class: [1, 5, 6].includes(i) ? "l" : null, text: h })))));
+  const b = el("tbody");
+  for (const r of rows) {
+    const cls = r.delta == null ? null : Math.abs(r.delta) > 2 * (r.delta_se || 0) ? (r.delta > 0 ? "good" : "bad") : null;
+    b.append(el("tr", {}, el("td", { text: r.id }), el("td", { class: "l", text: trunc(r.name, 60), title: r.name }), el("td", { text: fmt(r.n_games) }), el("td", { text: fmt(r.mean) }),
+      el("td", { class: cls, text: r.delta == null ? "–" : `${sign(r.delta)} ± ${fmt(r.delta_se)}` }), el("td", { class: "l", text: r.baseline || "" }), el("td", { class: "wrap", text: r.note || "" })));
+  }
+  t.append(b);
+  return el("div", { style: "overflow:auto" }, t);
+}
+
+// ---------- Compare ----------
+function compareView(a, b) {
+  const runs = S.runs.filter(r => r.kind === "model" && S.games.some(g => g[0] === r.id)).slice().reverse();
+  a = a != null ? +a : runs[0] && runs[0].id;
+  const ra = S.runs.find(r => r.id === a);
+  const peers = runs.filter(r => r.id !== a && ra && r.games_file === ra.games_file);
+  b = b != null && peers.some(r => r.id === +b) ? +b : peers[0] && peers[0].id;
+  const opt = (list, sel) => list.map(r => el("option", { value: r.id, selected: r.id === sel ? "" : null, text: `${r.id} · ${r.name} (${r.n_games} games, ${short(r.games_file)})` }));
+  const selA = el("select", { "aria-label": "Run", onchange: e => go("compare", e.target.value) }, ...opt(runs, a));
+  const selB = el("select", { "aria-label": "Against", onchange: e => go("compare", `${a},${e.target.value}`) }, ...opt(peers, b));
+  const body = el("div");
+  main.replaceChildren(el("div", { class: "row" }, el("label", { text: "Run" }), selA, el("label", { text: "against" }), peers.length ? selB : el("span", { class: "sub", text: "no other run on the same games" })), body);
+  if (!ra || b == null) return;
+  const ga = new Map(S.games.filter(g => g[0] === a).map(g => [g[1], g])), gb = new Map(S.games.filter(g => g[0] === b).map(g => [g[1], g]));
+  const ids = [...ga.keys()].filter(k => gb.has(k));
+  const d = ids.map(k => ({ id: k, gemma: ga.get(k)[2] - gb.get(k)[2], ideal: (ga.get(k)[3] ?? 0) - (gb.get(k)[3] ?? 0) }));
+  const stat = key => { const v = d.map(x => x[key]), m = v.reduce((s, x) => s + x, 0) / v.length; const sd = Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (v.length - 1 || 1)); return [m, sd / Math.sqrt(v.length)]; };
+  const [mg, sg] = stat("gemma"), [mi, si] = stat("ideal");
+  const rb = S.runs.find(r => r.id === b);
+  body.append(
+    el("div", { class: "tiles" },
+      el("div", { class: "tile" }, el("span", { text: "Gemma, game by game" }), el("b", { class: Math.abs(mg) > 2 * sg ? (mg > 0 ? "good" : "bad") : null, text: `${sign(mg)} ± ${fmt(sg)}` }), el("span", { text: `run ${a} minus run ${b}, ${ids.length} games` })),
+      el("div", { class: "tile" }, el("span", { text: "Perfect play, game by game" }), el("b", { text: `${sign(mi)} ± ${fmt(si)}` }), el("span", { text: "the two rules in the simulator, same games" })),
+      el("div", { class: "tile" }, el("span", { text: "Averages" }), el("b", { text: `${fmt(ra.mean)} vs ${fmt(rb.mean)}` }), el("span", { text: `${ra.name} vs ${rb.name}` }))),
+    card("Difference on each game (Gemma)", `Run ${a} (${ra.name}) minus run ${b} (${rb.name}) on the same games, sorted. Blue: run ${a} scored more.`, diffBars(d)));
+}
+
+function diffBars(d) {
+  const s = d.slice().sort((p, q) => q.gemma - p.gemma);
+  const ext = Math.max(...s.map(x => Math.abs(x.gemma)), 10) * 1.05;
+  const f = frame(760, 260, -ext, ext, { yfmt: v => sign(v) });
+  const bw = f.plotW / s.length;
+  f.svg.append(el("svg:line", { x1: f.left, x2: f.w - f.right, y1: f.y(0), y2: f.y(0), stroke: "var(--axis)" }));
+  s.forEach((x, k) => {
+    const y0 = f.y(0), y1 = f.y(x.gemma), color = x.gemma >= 0 ? "var(--pos)" : "var(--neg)";
+    f.svg.append(el("svg:rect", { x: f.left + k * bw + (bw > 4 ? 1 : 0), y: Math.min(y0, y1), width: Math.max(1, bw - (bw > 4 ? 2 : 0)), height: Math.max(1, Math.abs(y1 - y0)), fill: color }));
+    f.svg.append(el("svg:rect", { x: f.left + k * bw, y: f.top, width: Math.max(bw, 2), height: f.h - f.top - f.bottom, fill: "transparent",
+      onpointermove: e => showTip(e, [[sign(x.gemma), `game ${x.id}, Gemma`, color], [sign(x.ideal), "same game, perfect play"]]), onpointerleave: hideTip }));
+  });
+  return f.svg;
+}
+
+// ---------- routing ----------
+const VIEWS = { overview, model: id => modelView(id != null ? +id : undefined), sim: simView, compare: arg => { const [a, b] = (arg || "").split(","); compareView(a || null, b || null); } };
+function go(view, arg) { location.hash = arg != null ? `${view}/${arg}` : view; }
+function route() {
+  hideTip();
+  const [view, arg] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const v = VIEWS[view] ? view : "overview";
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === v));
+  VIEWS[v](arg || undefined);
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => go(b.dataset.view)));
+const boot = document.createElement("script");
+boot.src = `data/summary.js?t=${Date.now()}`;
+boot.onload = () => {
+  S = window.RENBU && window.RENBU.summary;
+  const last = S.runs[S.runs.length - 1];
+  document.getElementById("gen").textContent = `From results.db · ${S.runs.length} runs · latest ${(last.created || "").slice(0, 16).replace("T", " ")} · refresh with python dashboard.py`;
+  addEventListener("hashchange", route); route();
+};
+boot.onerror = () => main.replaceChildren(el("p", { class: "empty", text: "No data yet: run python dashboard.py first." }));
+document.head.append(boot);
+</script>
+</body>
+</html>

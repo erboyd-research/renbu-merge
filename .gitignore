@@ -1,0 +1,17 @@
+# API keys: never commit
+.gemini_key
+.openrouter_key
+.env
+
+# Caches
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Generated from results.db (rebuild with report.py / dashboard.py)
+viewer/
+report.html
+dashboard/data/
+
+# Early scratch log
+calls.jsonl

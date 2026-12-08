@@ -1,0 +1,24 @@
+{board}
+
+Previous notes:
+{notes}
+
+You are playing 2048. Keep the big tiles in the bottom-left corner.
+
+Step 1. Look only at the bottom two rows: R3 (second from the bottom) and R4 (the bottom row).
+- DOWN merge: for each of the 4 columns, if the R3 tile and the R4 tile right below it are the same number, DOWN merges them. Add up those numbers.
+- LEFT merge: in R4, if two equal numbers sit next to each other (dots between them do not count), LEFT merges them. Add up those numbers.
+Write one line: DOWN merge: X, LEFT merge: Y
+
+Step 2. If DOWN merge is bigger than or equal to LEFT merge, the base moves are: DOWN LEFT DOWN LEFT DOWN LEFT
+Otherwise the base moves are: LEFT DOWN LEFT DOWN LEFT DOWN
+
+Step 3. Find "Next: A", "Next: B" or "Next: C" in the previous notes. If there is none, use A.
+- A: moves are the base moves. Write Next: B in the notes.
+- B: moves are the base moves. Write Next: C in the notes.
+- C: moves are the base moves followed by RIGHT LEFT. Write Next: A in the notes.
+
+Write only the Step 1 line, then the notes and moves. Example for DOWN merge 8, LEFT merge 0, previous notes Next: C:
+DOWN merge: 8, LEFT merge: 0
+<notes>Next: A</notes>
+<moves>DOWN LEFT DOWN LEFT DOWN LEFT RIGHT LEFT</moves>
