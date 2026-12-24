@@ -10,6 +10,9 @@ The first rule is the baseline; others are compared with it game by game (paired
 """
 
 import argparse
+import json
+import os
+import re
 import statistics
 from multiprocessing import Pool
 
@@ -274,10 +277,152 @@ class TreeRule:
 RULES["left_cell2"] = TreeRule("c1=r1c1,E=DLLULDLULD,c2=r4c2,FE=LDLULDLULD,FF=LULDLULDLU")   # prompts/left_cell2.txt
 
 
+def corner32(board, prev, call):
+    """Wave 7 rule (fastsim r3c3>=32[col4full[UUUUUUUUUU|LULDLULULD]|r2c1>=256[LDLULDLULD|LULDLULDLU]]!RDLD).
+    A 32 or more at row 3 cell 3 means the big tiles have drifted right: with the right column full,
+    UP packs it; otherwise a LEFT-heavy reply pulls them back. Else row 2 cell 1 holding 256 or more
+    (the largest tile sits there) picks the LEFT DOWN order that keeps it."""
+    if stalled(board, prev):
+        return [LETTERS[c] for c in "RDLD"]
+    if board[2][2] >= 32:
+        letters = "UUUUUUUUUU" if all(row[3] for row in board) else "LULDLULULD"
+    else:
+        letters = "LDLULDLULD" if board[1][0] >= 256 else "LULDLULDLU"
+    return [LETTERS[c] for c in letters]
+
+
+RULES["corner32"] = corner32   # prompts/corner32.txt
+
+
+def corner32b(board, prev, call):
+    """corner32 without the right-column read, its UP-led reply easy to tell apart from the others for
+    Gemma (fastsim r3c3>=32[ULULDLULUL|r2c1>=256[LDLULDLULD|LULDLULDLU]]!RDLD)."""
+    if stalled(board, prev):
+        return [LETTERS[c] for c in "RDLD"]
+    if board[2][2] >= 32:
+        letters = "ULULDLULUL"
+    else:
+        letters = "LDLULDLULD" if board[1][0] >= 256 else "LULDLULDLU"
+    return [LETTERS[c] for c in letters]
+
+
+RULES["corner32b"] = corner32b   # prompts/corner32b.txt
+
+
+def corner64(board, prev, call):
+    """Wave 8 decision-list winner (fastsim r3c3>=32[DLULULDLUL|r2c2>=64[LDLULDLULD|LULDLULDLU]]!RDLD):
+    row 3 cell 3 holding 32 or more, then row 2 cell 2 holding 64 or more, each with its own reply."""
+    if stalled(board, prev):
+        return [LETTERS[c] for c in "RDLD"]
+    if board[2][2] >= 32:
+        letters = "DLULULDLUL"
+    else:
+        letters = "LDLULDLULD" if board[1][1] >= 64 else "LULDLULDLU"
+    return [LETTERS[c] for c in letters]
+
+
+RULES["corner64"] = corner64   # prompts/corner64.txt
+
+
+def corner64_6(board, prev, call):
+    """corner64 with each reply cut to its first 6 moves (Wave 10): the board is read about 80 times
+    a game instead of 46 (fastsim r3c3>=32[DLULUL|r2c2>=64[LDLULD|LULDLU]]!RDLD)."""
+    if stalled(board, prev):
+        return [LETTERS[c] for c in "RDLD"]
+    return corner64(board, prev, call)[:6]
+
+
+RULES["corner64_6"] = corner64_6   # prompts/corner64_6.txt
+
+
+def corner64s(board, prev, call):
+    """Wave 10 winner: corner64's two checks with short replies found by search
+    (fastsim r3c3>=32[LULUL|r2c2>=64[LDLULLDL|LLULLDLU]]!RDLLD)."""
+    if stalled(board, prev):
+        letters = "RDLLD"
+    elif board[2][2] >= 32:
+        letters = "LULUL"
+    else:
+        letters = "LDLULLDL" if board[1][1] >= 64 else "LLULLDLU"
+    return [LETTERS[c] for c in letters]
+
+
+RULES["corner64s"] = corner64s   # prompts/corner64s.txt
+
+
+class DecisionList:
+    """A fastsim decision list such as r3c3>=32[LULUL|r2c2>=64[LDLULLDL|LLULLDLU]]!RDLLD: cell checks
+    ("=0" empty, ">=N" N or more, "=rXcY" the same number as another cell, neither empty) in priority
+    order, each with its reply, then the default reply, then the reply after a stall. Portfolio rules
+    (data/portfolio.json) are played through this. A pair check's at_least is the other cell (row, col);
+    "<N" (holds a number below N; empty is no) is stored as -N, "<=N" (empty or at most N) as ("le", N)."""
+
+    def __init__(self, text):
+        body, _, self.esc = text.partition("!")
+        self.tests = []
+        while "[" in body:
+            m = re.fullmatch(r"r(\d)c(\d)(=0|>=\d+|<=\d+|<\d+|==?r\dc\d)\[([LRUD]+)\|(.*)\]", body)
+            if not m:
+                raise ValueError(f"not a decision list: {text!r}")
+            r, c, check, reply, body = m.groups()
+            if check == "=0":
+                at_least = 0
+            elif "r" in check:
+                at_least = (int(check[-3]) - 1, int(check[-1]) - 1)
+            elif check.startswith("<="):
+                at_least = ("le", int(check[2:]))
+            elif check.startswith("<"):
+                at_least = -int(check[1:])
+            else:
+                at_least = int(check[2:])
+            self.tests.append((int(r) - 1, int(c) - 1, at_least, reply))
+        if not re.fullmatch(r"[LRUD]+", body) or not re.fullmatch(r"[LRUD]+", self.esc):
+            raise ValueError(f"not a decision list: {text!r}")
+        self.default = body
+
+    @staticmethod
+    def holds(board, r, c, at_least):
+        if isinstance(at_least, tuple) and at_least[0] == "le":
+            return board[r][c] <= at_least[1]
+        if isinstance(at_least, tuple):
+            return board[r][c] != 0 and board[r][c] == board[at_least[0]][at_least[1]]
+        if at_least < 0:
+            return 0 < board[r][c] < -at_least
+        return board[r][c] >= at_least if at_least else board[r][c] == 0
+
+    def letters(self, board):
+        for r, c, at_least, reply in self.tests:
+            if self.holds(board, r, c, at_least):
+                return reply
+        return self.default
+
+    def trap(self, board):
+        """Boards where a check is easy to get wrong: the cell holds a number just under its threshold."""
+        return any(isinstance(at_least, int) and at_least > 0 and 0 < board[r][c] < at_least
+                   and board[r][c] >= at_least // 8 for r, c, at_least, _ in self.tests)
+
+    def __call__(self, board, prev, call):
+        letters = self.esc if stalled(board, prev) else self.letters(board)
+        return [LETTERS[x] for x in letters]
+
+
+PORTFOLIO_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "portfolio.json")
+
+
+def portfolio():
+    """{name: decision list text} for the Wave 11 portfolio prompts (prompts/portfolio/NAME.txt)."""
+    if not os.path.exists(PORTFOLIO_FILE):
+        return {}
+    with open(PORTFOLIO_FILE, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def get_rule(name):
-    """A named rule from RULES, or a pattern rule written out in its name (pat:, cell:, tree:)."""
+    """A named rule from RULES or the portfolio, or a rule written out in its name (pat:, cell:, tree:, dl:)."""
     if name in RULES:
         return RULES[name]
+    if name in portfolio():
+        return DecisionList(portfolio()[name])
     kind, *parts = name.split(":")
     if kind == "pat" and len(parts) in (1, 2):
         return pattern_rule(*parts)
@@ -285,6 +430,8 @@ def get_rule(name):
         return cell_pair_rule(*parts)
     if kind == "tree" and len(parts) == 1:
         return TreeRule(parts[0])
+    if kind == "dl":
+        return DecisionList(name[3:])
     raise ValueError(f"unknown rule {name!r}")
 
 
